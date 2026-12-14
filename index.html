@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akola Weave � Beta</title>
-<meta name="description" content="Prototipo acad�mico de inteligencia de impacto social para Akola Uganda.">
+<title>Akola Weave · Beta</title>
+<meta name="description" content="Prototipo académico de inteligencia de impacto social para Akola Uganda.">
 <style>
 :root{--wine:#68143d;--dark:#331024;--gold:#ad741e;--lilac:#ac7599;--ink:#211821;--muted:#645964;--line:#e9e1e7;--rose:#f5ecf3;--cream:#f8f2ea;--paper:#fff;--bg:#fcfafb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}button,select,input,textarea{font:inherit}button,a,select{touch-action:manipulation}a{color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}h1,h2,h3,p{margin:0}.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:24px 15px;background:#faf5f7;border-right:1px solid var(--line);overflow:hidden}.brand{text-align:center;padding:0 0 22px}.brand svg{display:block;margin:0 auto 3px}.brand b{font:34px/1 Georgia,serif;letter-spacing:.04em;color:#1f151b}.brand strong{display:block;margin-top:18px;font-size:14px}.brand small,.muted{color:var(--muted)}nav{display:grid;gap:5px}nav a{text-decoration:none;padding:10px 12px;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}nav a:hover{background:var(--rose)}nav a[aria-current]{background:var(--wine);color:#fff}.icon{width:21px;height:21px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.side-foot{margin-top:auto;padding:13px 6px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.weave{margin:12px 0 0;color:#b98b4f;opacity:.34;width:115px;height:36px;background:repeating-linear-gradient(45deg,transparent 0 9px,currentColor 10px 13px,transparent 14px 21px),repeating-linear-gradient(-45deg,transparent 0 9px,currentColor 10px 13px,transparent 14px 21px);mask-image:linear-gradient(90deg,#000,transparent)}
@@ -15,6 +15,29 @@
 @media(max-width:1120px){.shell{grid-template-columns:176px minmax(0,1fr)}.workspace{padding-inline:18px}.stat{padding:10px;gap:7px}.stat .glyph{width:32px;height:32px}.modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.donut-flex{min-height:125px}}
 @media(max-width:620px){.shell{display:block}.side{position:static;height:auto;padding:10px 12px;overflow:visible}.brand{display:flex;align-items:center;gap:7px;padding:0 0 8px;text-align:left}.brand svg{margin:0;width:24px;height:24px}.brand b{font-size:20px}.brand strong,.brand small,.side-foot,.weave{display:none}nav{display:flex;overflow:auto;padding-bottom:4px}nav a{white-space:nowrap;padding:7px 9px;font-size:12px}nav a .icon{width:16px;height:16px}.workspace{padding-inline:12px}.top{min-height:48px}.title{align-items:flex-start;flex-direction:column;margin-top:17px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.stat small{font-size:11px}}
+.shell{grid-template-columns:185px minmax(0,1fr)}
+.side{padding:19px 10px 12px;background:linear-gradient(150deg,#faf7f8,#f8f3f5 75%,#faf6f3)}
+.brand{padding-bottom:19px}.brand b{letter-spacing:0}.brand strong{margin-top:20px}.brand small{font-size:11px}
+.workspace{margin:0 auto;padding-inline:25px}
+.top{min-height:61px}.top-right{display:flex;align-items:center;gap:13px}.top-note{display:block;font-size:11px}
+.org{line-height:1.25;font-size:13px}.org small{display:block;color:var(--muted);font-weight:400}
+.search{display:flex;align-items:center;gap:8px;width:min(35%,350px);min-width:160px;padding:4px 10px;background:#f7f5f7;border:1px solid #e7e1e7;border-radius:99px}
+.search .icon{width:16px;height:16px}.search input{background:transparent;border:0;min-width:0;width:100%;font-size:12px;padding:3px}
+.search input:focus-visible{outline-offset:2px}
+.title{margin:17px 0 13px}.title h1{font-size:clamp(24px,2.45vw,37px);letter-spacing:-.045em}
+.title p{font-size:14px;margin-top:3px}.title-copy{display:flex;align-items:center;gap:12px}.title-symbol{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:10px;color:var(--wine);background:#eddce9}.title-symbol .icon{width:29px;height:29px}
+.breadcrumb{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;color:var(--wine)}.breadcrumb a{color:var(--muted);text-decoration:none}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:0 0 10px;overflow:auto}.tabs a{padding:7px 12px 8px;text-decoration:none;font-size:13px;white-space:nowrap;border-bottom:2px solid transparent}.tabs a[aria-current]{color:var(--wine);font-weight:650;border-bottom-color:var(--wine)}.tabs a:hover{color:var(--wine);background:var(--rose)}
+.stat{padding:12px;min-height:70px}.stat strong{font-size:clamp(19px,2.1vw,27px)}
+.panel{border-radius:11px;padding:13px;background:linear-gradient(150deg,#fff,#fdfbfc)}.panel h2{margin-bottom:7px}.chart{max-height:188px}.donut-flex{min-height:150px}
+.modules .module{min-height:114px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1px 0 8px}.section-head h2{margin:0}.section-head a{color:var(--wine);font-size:12px;text-decoration:none}
+.module b{font-size:14px}.module small{font-size:12px;line-height:1.35}.module .arrow{font-size:18px}
+.side-foot a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:3px 0}.side-foot .icon{width:16px;height:16px}
+[data-section]{scroll-margin-top:12px}
+.tabs a,.tabs a[aria-current]{display:block;border-radius:0;background:transparent}
+.tabs a:hover{background:var(--rose)}
+@media(max-width:1120px){.shell{grid-template-columns:170px minmax(0,1fr)}.workspace{padding-inline:17px}.stat{padding:9px}.title h1{font-size:clamp(24px,3vw,34px)}}
+@media(max-width:620px){.side{padding:10px 12px}.brand{padding-bottom:8px}.workspace{padding-inline:12px}.top{min-height:52px}.top-right{gap:6px}.top-right>.top-note,.avatar{display:none}.org small{font-size:10px}.search{min-width:145px;width:60%}.title{margin-top:12px}.title-symbol{width:37px;height:37px}.title-symbol .icon{width:22px;height:22px}.title-copy{gap:8px}.title p{font-size:13px}.donut-flex{min-height:114px}.tabs a{padding-inline:8px}.section-head a{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -22,21 +45,24 @@
 <div class="shell">
 <aside class="side">
 <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m7 12 17 17m-12-22 17 17M7 24 24 7M12 29 29 12m-25 6 14 14 14-14L18 4Z" stroke="#331024" stroke-width="2.2"/></svg><b>AKOLA</b><strong>AKOLA WEAVE</strong><small>Impact Intelligence Platform</small></div>
-<nav id="nav" aria-label="M�dulos"></nav>
-<div class="side-foot">Proyecto acad�mico � Trabajo digno<div class="weave" aria-hidden="true"></div></div>
+<nav id="nav" aria-label="Módulos"></nav>
+<div class="side-foot"><a href="#integracion">ⓘ &nbsp; Ayuda de la demo</a><div class="weave" aria-hidden="true"></div></div>
 </aside>
 <div class="workspace">
-<header class="top"><div class="org"><span class="avatar" aria-hidden="true">AU</span> Akola Uganda</div><span class="top-note">Beta � Datos simulados</span></header>
+<header class="top">
+<form class="search" id="module-search" role="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" list="module-options" aria-label="Buscar en Akola Weave" placeholder="Buscar en AKOLA WEAVE…" required><datalist id="module-options"></datalist></form>
+<div class="top-right"><span class="top-note">Beta · Datos simulados</span><div class="org"><span class="avatar" aria-hidden="true">AU</span><div>Akola Uganda<small>Panel de demostración</small></div></div></div>
+</header>
 <main id="app"></main>
 </div>
 </div>
 <dialog id="response-dialog" aria-labelledby="dialog-title">
 <form id="response-form" class="form">
 <h2 id="dialog-title">Registrar respuesta</h2>
-<p class="muted">Para la demostraci�n, usa una observaci�n ficticia y evita incluir nombres o datos personales.</p>
+<p class="muted">Para la demostración, usa una observación ficticia y evita incluir nombres o datos personales.</p>
 <label class="field">Programa<select name="program" id="form-program"></select></label>
 <label class="field">Necesidad principal<select name="topic" id="form-topic"></select></label>
-<label class="field">Comentario<textarea name="note" rows="3" maxlength="180" required placeholder="Ej. Ser�a �til organizar m�s talleres pr�cticos."></textarea></label>
+<label class="field">Comentario<textarea name="note" rows="3" maxlength="180" required placeholder="Ej. Sería útil organizar más talleres prácticos."></textarea></label>
 <div class="actions"><button type="button" class="secondary" id="cancel">Cancelar</button><button class="primary">Guardar respuesta</button></div>
 </form>
 </dialog>
@@ -56,22 +82,22 @@ function icon(name) {
 }
 const modules = [
   ['inicio','Inicio','home',''],
-  ['voices','AKOLA VOICES','people','Escucha y an�lisis de necesidades.'],
-  ['programas','Programas e Impacto','cap','Seguimiento de la formaci�n y la participaci�n.'],
+  ['voices','AKOLA VOICES','people','Escucha y análisis de necesidades.'],
+  ['programas','Programas e Impacto','cap','Seguimiento de la formación y la participación.'],
   ['analitica','Business Intelligence','bars','Indicadores y tendencias de impacto.'],
-  ['finanzas','Planificaci�n Financiera','coins','Presupuestos y escenarios de recursos.'],
-  ['integracion','Integraci�n y Gesti�n','link','Consulta y exportaci�n de respuestas.']
+  ['finanzas','Planificación Financiera','coins','Presupuestos y escenarios de recursos.'],
+  ['integracion','Integración y Gestión','link','Consulta y exportación de respuestas.']
 ];
-const programs = ['Joyer�a y dise�o','Artesan�a textil','Emprendimiento'];
-const topics = ['Capacitaci�n','Herramientas y materiales','Oportunidades de empleo','Apoyo financiero'];
-const seriesColors = ['#68143d','#bf852f','#ac7599','#e6d2bc'];
+const programs = ['Joyería y diseño','Artesanía textil','Emprendimiento'];
+const topics = ['Capacitación','Herramientas y materiales','Oportunidades de empleo','Apoyo financiero'];
+const seriesColors = ['#68143d','#bf852f','#ac7599','#e6d2bc','#eadce5'];
 const seed = [
-  [0,0,'Solicita m�s talleres pr�cticos.'],[1,1,'Necesita insumos de mejor calidad.'],
+  [0,0,'Solicita más talleres prácticos.'],[1,1,'Necesita insumos de mejor calidad.'],
   [2,2,'Pregunta por ferias y canales de venta.'],[0,0,'Propone horarios alternativos para los talleres.'],
   [1,1,'Sugiere disponer de herramientas compartidas.'],[2,3,'Le interesan ejercicios de ahorro.'],
-  [0,0,'Pide sesiones de pr�ctica guiada.'],[1,0,'Quiere aprender t�cnicas de acabado.'],
-  [2,2,'Propone una feria local.'],[0,0,'Sugiere un taller de dise�o.'],
-  [1,1,'Pide un espacio para organizar los insumos.'],[2,0,'Participar�a en un taller de costos.']
+  [0,0,'Pide sesiones de práctica guiada.'],[1,0,'Quiere aprender técnicas de acabado.'],
+  [2,2,'Propone una feria local.'],[0,0,'Sugiere un taller de diseño.'],
+  [1,1,'Pide un espacio para organizar los insumos.'],[2,0,'Participaría en un taller de costos.']
 ].map(([program,topic,note],i)=>({program,topic,note,date:'2026-06-'+String(26-i).padStart(2,'0')}));
 const key = 'akola-weave-voices-v1';
 let entries = [];
@@ -96,14 +122,20 @@ const allResponses = () => [...entries,...seed];
 const options = values => values.map((value,i)=>'<option value="'+i+'">'+value+'</option>').join('');
 document.querySelector('#form-program').innerHTML = options(programs);
 document.querySelector('#form-topic').innerHTML = options(topics);
-function title(name,description,action='',home=false) {
-  return '<div class="title"><div><h1 tabindex="-1" class="'+(home?'home':'')+'">'+name+'</h1><p>'+description+'</p></div>'+action+'</div>';
+function title(name,description,action='',symbol='',crumb='') {
+  const breadcrumb = crumb?'<div class="breadcrumb"><a href="#inicio">AKOLA WEAVE</a><span aria-hidden="true">→</span><b>'+crumb+'</b></div>':'';
+  return breadcrumb+'<div class="title"><div class="title-copy">'+(symbol?'<span class="title-symbol">'+icon(symbol)+'</span>':'')+
+    '<div><h1 tabindex="-1" class="'+(crumb?'':'home')+'">'+name+'</h1><p>'+description+'</p></div></div>'+action+'</div>';
+}
+function sections(items) {
+  return '<nav class="tabs" aria-label="Secciones del módulo">'+items.map(([label,id],i)=>
+    '<a href="#'+id+'" data-section-link="'+id+'" '+(i===0?'aria-current="true"':'')+'>'+label+'</a>').join('')+'</nav>';
 }
 function stats(items) {
   return '<div class="stats">'+items.map(([symbol,value,label])=>'<div class="stat"><span class="glyph">'+icon(symbol)+'</span><div><strong>'+value+'</strong><small>'+label+'</small></div></div>').join('')+'</div>';
 }
-function panel(label,content) {
-  return '<section class="panel"><h2>'+label+'</h2>'+content+'</section>';
+function panel(label,content,id='') {
+  return '<section class="panel" '+(id?'tabindex="-1" data-section id="'+id+'"':'')+'><h2>'+label+'</h2>'+content+'</section>';
 }
 function pair(a,b) { return '<div class="grid">'+a+b+'</div>'; }
 function table(headers,rows) {
@@ -144,73 +176,81 @@ function needBars(rows) {
 }
 const participation = [110,146,176,156,196,240];
 const programData = [
-  ['Capacitaci�n en joyer�a y dise�o','Abr - Jun 2026',220,'En curso'],
-  ['Capacitaci�n en artesan�a textil','Mar - May 2026',198,'Finalizado'],
-  ['Gesti�n del emprendimiento','Feb - Abr 2026',176,'Finalizado']
+  ['Capacitación en joyería y diseño','Abr – Jun 2026',220,'En curso'],
+  ['Capacitación en artesanía textil','Mar – May 2026',198,'Finalizado'],
+  ['Gestión del emprendimiento','Feb – Abr 2026',176,'Finalizado']
 ];
-const openVoices = '<a class="primary" href="#voices">Explorar Akola Voices </a>';
-const programShare = [['Joyer�a y dise�o',430],['Artesan�a textil',358],['Emprendimiento',236]];
+const openVoices = '<a class="primary" href="#voices">Explorar Akola Voices →</a>';
+const programShare = [['Joyería y diseño',430],['Artesanía textil',358],['Emprendimiento',236]];
 function home() {
-  return title('AKOLA <span>WEAVE</span>','Inteligencia de impacto para la capacitaci�n, el empleo digno y la autonom�a econ�mica.',openVoices,true)+
-    stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones realizadas'],['work','68%','Inserci�n laboral'],['link',allResponses().length,'Respuestas en Akola Voices']])+
-    pair(panel('Evoluci�n del impacto de los programas',chart([
-      {name:'Capacitaci�n',color:seriesColors[0],values:[45,54,62,70,78,87]},
+  return title('AKOLA <span>WEAVE</span>','Información, análisis y planificación para potenciar el impacto de Akola en la vida de las mujeres.',openVoices)+
+    stats([['people','1,248','Mujeres participantes'],['cap','42','Programas activos'],['work','68%','Inserción laboral'],['coins','+32%','Autonomía económica']])+
+    pair(panel('Evolución del impacto de los programas',chart([
+      {name:'Capacitación',color:seriesColors[0],values:[45,54,62,70,78,87]},
       {name:'Empleo',color:seriesColors[1],values:[30,36,44,52,59,68]},
-      {name:'Autonom�a econ�mica',color:seriesColors[2],values:[12,16,22,26,30,32]}
-    ],100,months,'%')),panel('Participaci�n por programa',donut(programShare,'1,024','participaciones')))+
-    '<div class="section-head"><h2>M�dulos de AKOLA WEAVE</h2></div><div class="modules">'+modules.slice(1).map(([id,label,symbol,description])=>
-    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b><small>'+description+'</small><span class="arrow" aria-hidden="true"></span></a>').join('')+'</div>';
+      {name:'Autonomía económica',color:seriesColors[2],values:[12,16,22,26,30,32]}
+    ],100,months,'%')),panel('Participación por programa',donut([['Joyería y diseño',474],['Artesanía textil',324],['Emprendimiento',262],['Otros',188]],'1,248','mujeres')))+
+    '<div class="section-head"><h2>Módulos de AKOLA WEAVE</h2><a href="#voices">Akola Voices · '+allResponses().length+' respuestas →</a></div><div class="modules">'+modules.slice(1).map(([id,label,symbol,description])=>
+    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b><small>'+description+'</small><span class="arrow" aria-hidden="true">→</span></a>').join('')+'</div>';
 }
 function voices() {
   const all = allResponses();
   const filtered = voiceFilter==='todos'?all:all.filter(row=>row.program===Number(voiceFilter));
-  const distribution = programs.map((program,i)=>[program,all.filter(row=>row.program===i).length]);
-  const recent = filtered.map(row=>[escapeHtml(row.date),'<span class="pill">'+programs[row.program]+'</span>',topics[row.topic],escapeHtml(row.note)]);
+  const satisfaction = [['Muy satisfecha',56],['Satisfecha',31],['Neutral',8],['Insatisfecha',3],['Muy insatisfecha',2]];
+  const recent = filtered.map(row=>[escapeHtml(row.date),'Participante '+String(all.length-all.indexOf(row)).padStart(2,'0'),'<span class="pill">'+programs[row.program]+'</span>',topics[row.topic],escapeHtml(row.note)]);
   const selector = '<label class="controls">Programa <select id="voice-filter"><option value="todos">Todos</option>'+options(programs)+'</select></label>';
-  return title('AKOLA VOICES','La voz de las mujeres en el centro de las decisiones.','<button class="primary" id="add-response">+ Registrar respuesta</button>')+
-    stats([['people',all.length,'Respuestas de muestra'],['cap',programs.length,'Programas consultados'],['bars',topics.length,'Necesidades evaluadas'],['link',entries.length,'Respuestas a�adidas']])+
-    pair(panel('Principales necesidades identificadas',needBars(all)),panel('Respuestas por programa',donut(distribution,all.length,'respuestas')))+
-    panel('�ltimas respuestas',selector+(recent.length?table(['Fecha','Programa','Tema','Respuesta'],recent):'<p class="muted">Este programa a�n no tiene respuestas.</p>'));
+  return title('AKOLA VOICES','La voz de las mujeres en el centro de las decisiones.','<button class="primary" id="add-response">＋ Registrar respuesta</button>','people','AKOLA VOICES')+
+    sections([['Resumen','voices-summary'],['Necesidades','voices-needs'],['Retroalimentación','voices-responses']])+
+    '<div tabindex="-1" data-section id="voices-summary">'+stats([['people','1,248','Mujeres registradas'],['cap','98%','Tasa de respuesta'],['bars','24','Encuestas activas'],['link',all.length,'Comentarios de muestra']])+'</div>'+
+    pair(panel('Principales necesidades identificadas',needBars(all),'voices-needs'),panel('Satisfacción con los programas',donut(satisfaction,'87%','satisfacción general')))+
+    panel('Últimas respuestas',selector+(recent.length?table(['Fecha','Participante','Programa','Tema','Respuesta'],recent):'<p class="muted">Este programa aún no tiene respuestas.</p>'),'voices-responses');
 }
 function impact() {
   const rows = programData.filter(row=>stage==='todos'||row[3]===stage);
-  return title('Program &amp; Impact Intelligence','Seguimiento de la formaci�n y la producci�n artesanal.')+
-    stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones realizadas'],['bars','1,024','Participaciones en capacitaci�n'],['work','796','Vinculadas a la producci�n']])+
-    pair(panel('Participaci�n en capacitaciones',chart([{name:'Participaciones',color:seriesColors[0],values:participation}],250)),panel('Participaci�n por �rea',donut(programShare,'1,024','participaciones')))+
+  return title('Program &amp; Impact Intelligence','Seguimiento de la participación, las capacitaciones y la producción artesanal.','','cap','Programas e Impacto')+
+    sections([['Resumen','program-summary'],['Participación','program-participation'],['Capacitaciones','program-list']])+
+    '<div tabindex="-1" data-section id="program-summary">'+stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones realizadas'],['bars','1,024','Participaciones en capacitación'],['work','796','Vinculadas a la producción']])+'</div>'+
+    pair(panel('Participación en capacitaciones',chart([{name:'Participaciones',color:seriesColors[0],values:participation}],250),'program-participation'),panel('Participación por área del programa',donut(programShare,'1,024','participaciones')))+
     panel('Programas recientes','<label class="controls">Estado <select id="stage"><option value="todos">Todos</option><option>En curso</option><option>Finalizado</option></select></label>'+
-    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status])=>[name,period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])));
+    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status])=>[name,period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])),'program-list');
 }
 function analytics() {
   const labels = months.slice(-windowSize);
   const values = participation.slice(-windowSize);
-  return title('Business Intelligence &amp; Analytics','An�lisis de participaci�n y vinculaci�n a la producci�n.','<label class="controls">Periodo <select id="period"><option value="6">Ene - Jun 2026</option><option value="3">Abr - Jun 2026</option></select></label>')+
-    stats([['people','1,248','Participantes del semestre'],['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del periodo'],['work','64%','Vinculaci�n a producci�n'],['link',allResponses().length,'Respuestas en Akola Voices']])+
-    pair(panel('Participaci�n mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels)),panel('Necesidades recogidas en Akola Voices',needBars(allResponses())))+
-    pair(panel('Vinculaci�n a producci�n artesanal',chart([],1000,labels,'',{name:'Mujeres vinculadas, acumulado',color:seriesColors[2],values:[480,565,610,685,730,796].slice(-windowSize)})),panel('Indicadores del semestre',table(['Indicador','Resultado'],[['Participaci�n en capacitaciones','82%'],['Vinculaci�n a producci�n artesanal','64%'],['Continuidad en los programas','71%']])));
+  return title('Business Intelligence &amp; Analytics','Análisis de la participación, la capacitación y la producción artesanal.','<label class="controls">Período <select id="period"><option value="6">Ene – Jun 2026</option><option value="3">Abr – Jun 2026</option></select></label>','bars','Business Intelligence')+
+    sections([['Impacto general','analytics-summary'],['Tendencias','analytics-trend'],['Indicadores','analytics-metrics']])+
+    '<div tabindex="-1" data-section id="analytics-summary">'+stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones del semestre'],['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del período'],['work','796','Vinculadas a producción']])+'</div>'+
+    pair(panel('Participación mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels),'analytics-trend'),panel('Participación por área',donut(programShare,'1,024','semestre completo')))+
+    pair(panel('Evolución de la vinculación a producción',chart([],1000,labels,'',{name:'Mujeres vinculadas, acumulado',color:seriesColors[2],values:[480,565,610,685,730,796].slice(-windowSize)})),
+    panel('Indicadores de impacto',table(['Indicador','Resultado','Variación'],[['Participación en capacitaciones','82%','↑ 6 p.p.'],['Vinculación a producción artesanal','64%','↑ 8 p.p.'],['Continuidad en los programas','71%','↑ 5 p.p.'],['Respuestas en Akola Voices',allResponses().length,'+'+entries.length]]),'analytics-metrics'))+
+    panel('Necesidades recogidas en Akola Voices',needBars(allResponses()));
 }
-const budgetItems = [['Capacitaci�n',94500,68700],['Producci�n artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
+const budgetItems = [['Capacitación',94500,68700],['Producción artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
 const executed = budgetItems.reduce((sum,row)=>sum+row[2],0);
 function financeTotals() {
   const total = 210000+adjustment;
-  return stats([['coins',money(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecuci�n presupuestaria'],['cap','3','Programas activos'],['work',money(total-executed),'Recursos disponibles']]);
+  return stats([['coins',money(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecución presupuestaria'],['cap','3','Programas activos'],['work',money(total-executed),'Recursos disponibles']]);
 }
 function financeTable() {
-  return table(['Programa','Presupuesto','Ejecutado','Ejecuci�n'],budgetItems.map(([name,base,spent],i)=>{
+  return table(['Programa','Presupuesto','Ejecutado','Ejecución'],budgetItems.map(([name,base,spent],i)=>{
     const budget = base+(i===0?adjustment:0);
     return [name,money(budget),money(spent),pct(spent,budget)+'%'];
   }));
 }
 function finance() {
-  const actions = ['Ajustar recursos de capacitaci�n','Planificar la siguiente fase de producci�n','Evaluar nuevas necesidades de recursos'];
-  return title('Financial &amp; Strategic Planning','Seguimiento del presupuesto y simulaci�n de recursos.')+
-    '<div id="finance-totals">'+financeTotals()+'</div>'+
-    pair(panel('Ejecuci�n presupuestaria mensual',chart([{name:'Presupuestado',color:seriesColors[1],values:[28,32,34,35,39,42]}],50,months,'k',{name:'Ejecutado',color:seriesColors[0],values:[18,21,25,23,30,34.5]})),
-    panel('Escenario de capacitaci�n','<label class="field" for="budget">Ajuste del presupuesto de capacitaci�n <output id="adjustment">'+money(adjustment)+'</output></label><input class="range" type="range" id="budget" min="-20000" max="30000" step="1000" value="'+adjustment+'"><p class="muted">El ajuste actualiza el presupuesto, los recursos disponibles y la ejecuci�n porcentual del escenario.</p>'))+
-    pair(panel('Programas y presupuesto','<div id="finance-table">'+financeTable()+'</div>'),panel('Pr�ximas acciones estrat�gicas',actions.map((action,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(checkmarks[i]?'checked':'')+'> '+action+'</label>').join('')));
+  const actions = ['Ajustar recursos de capacitación','Planificar la siguiente fase de producción','Evaluar nuevas necesidades de recursos'];
+  const total = 210000+adjustment;
+  return title('Financial &amp; Strategic Planning','Planificación de recursos y seguimiento financiero de los programas.','','coins','Planificación Financiera')+
+    sections([['Resumen','finance-totals'],['Presupuesto','finance-distribution'],['Costos por programa','finance-costs'],['Planificación','finance-plan']])+
+    '<div tabindex="-1" data-section id="finance-totals">'+financeTotals()+'</div>'+
+    pair(panel('Ejecución presupuestaria mensual',chart([{name:'Presupuestado',color:seriesColors[1],values:[28,32,34,35,39,42]}],50,months,'k',{name:'Ejecutado',color:seriesColors[0],values:[18,21,25,23,30,34.5]})),
+    panel('Distribución del presupuesto por programa','<div id="budget-share">'+donut([['Capacitación',94500+adjustment],['Producción artesanal',73500],['Fortalecimiento organizacional',42000]],money(total),'presupuesto total')+'</div>','finance-distribution'))+
+    pair(panel('Programas y presupuesto','<div id="finance-table">'+financeTable()+'</div>','finance-costs'),panel('Próximas acciones estratégicas',actions.map((action,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(checkmarks[i]?'checked':'')+'> '+action+'</label>').join('')))+
+    panel('Escenario de capacitación','<label class="field" for="budget">Ajuste del presupuesto de capacitación <output id="adjustment">'+money(adjustment)+'</output></label><input class="range" type="range" id="budget" min="-20000" max="30000" step="1000" value="'+adjustment+'"><p class="muted">El ajuste actualiza el presupuesto, los recursos disponibles y la ejecución porcentual del escenario.</p>','finance-plan');
 }
 function integration() {
-  return title('Digital Solutions &amp; Integration','Consulta el flujo de informaci�n y exporta las respuestas de la demostraci�n.')+
-    panel('Flujo de informaci�n','<div class="flow"><span>Akola Voices</span>  <span>Programas</span>  <span>Indicadores</span>  <span>Planificaci�n</span></div><p class="muted">Las respuestas de pr�ctica se guardan en este navegador. El archivo CSV re�ne las respuestas iniciales y las que agregues.</p><div class="actions"><button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button></div>');
+  return title('Digital Solutions &amp; Integration','Consulta el flujo de información y exporta las respuestas de la demostración.','','link','Integración y Gestión')+
+    panel('Flujo de información','<div class="flow"><span>Akola Voices</span> → <span>Programas</span> → <span>Indicadores</span> → <span>Planificación</span></div><p class="muted">Las respuestas de práctica se guardan en este navegador. El archivo CSV reúne las respuestas iniciales y las que agregues.</p><div class="actions"><button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button></div>');
 }
 const views = {inicio:home,voices,programas:impact,analitica:analytics,finanzas:finance,integracion:integration};
 function render(focus=false) {
@@ -247,6 +287,13 @@ function downloadResponses() {
 }
 window.addEventListener('hashchange',()=>render(true));
 app.addEventListener('click',event=>{
+  const sectionLink = event.target.closest('[data-section-link]');
+  if (sectionLink) {
+    event.preventDefault();
+    app.querySelector('.tabs [aria-current]').removeAttribute('aria-current');
+    sectionLink.setAttribute('aria-current','true');
+    document.getElementById(sectionLink.dataset.sectionLink).focus();
+  }
   if (event.target.id==='add-response') dialog.showModal();
   if (event.target.id==='export') downloadResponses();
 });
@@ -269,6 +316,21 @@ app.addEventListener('input',event=>{
   document.querySelector('#adjustment').textContent = money(adjustment);
   document.querySelector('#finance-totals').innerHTML = financeTotals();
   document.querySelector('#finance-table').innerHTML = financeTable();
+  document.querySelector('#budget-share').innerHTML = donut([['Capacitación',94500+adjustment],['Producción artesanal',73500],['Fortalecimiento organizacional',42000]],money(210000+adjustment),'presupuesto total');
+});
+document.querySelector('#module-options').innerHTML = modules.map(([,label])=>'<option value="'+label+'"></option>').join('');
+document.querySelector('#module-search').addEventListener('submit',event=>{
+  event.preventDefault();
+  const input = document.querySelector('#search');
+  const query = input.value.trim().toLocaleLowerCase('es');
+  const match = query && modules.find(([id,label])=>id.includes(query)||label.toLocaleLowerCase('es').includes(query));
+  if (!match) {
+    notify('Prueba con Voces, Programas, Business Intelligence o Finanzas.');
+    return;
+  }
+  input.value = '';
+  if (location.hash==='#'+match[0]) app.querySelector('h1').focus();
+  else location.hash = match[0];
 });
 document.querySelector('#cancel').addEventListener('click',()=>dialog.close());
 document.querySelector('#response-form').addEventListener('submit',event=>{
@@ -285,7 +347,7 @@ document.querySelector('#response-form').addEventListener('submit',event=>{
   entries.unshift({program,topic:Number(data.get('topic')),note,date:new Intl.DateTimeFormat('sv-SE').format(new Date())});
   let message = 'Respuesta guardada en esta demo.';
   try { localStorage.setItem(key,JSON.stringify(entries)); }
-  catch { message = 'Respuesta registrada durante esta sesi�n.'; }
+  catch { message = 'Respuesta registrada durante esta sesión.'; }
   voiceFilter = 'todos';
   form.reset();
   dialog.close();
