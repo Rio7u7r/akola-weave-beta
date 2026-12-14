@@ -60,6 +60,13 @@
 .model-input label{flex-wrap:wrap;row-gap:0}
 .model-example{margin-top:7px;font-size:13px;color:var(--wine)}
 .modules .module{min-height:84px}.module .arrow{display:none}
+.module small{font-size:12px;line-height:1.35}
+.next-step,.scenario-tip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.next-step{margin:13px 0}.next-step p,.scenario-tip p{font-size:13px;color:var(--muted)}
+.scenario-tip{background:var(--rose);border-radius:9px;margin-top:10px;padding:10px 12px}
+.scenario-tip strong{display:block;font-size:14px}
+.range-note{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.program-link{color:var(--wine);text-underline-offset:3px}
 @media(min-width:851px){.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 @media(max-width:850px){.model-grid{grid-template-columns:1fr}}
 @media(max-width:430px){.model-inputs{grid-template-columns:1fr}}
@@ -111,11 +118,11 @@ function icon(name) {
 }
 const modules = [
   ['inicio','Inicio','home',''],
-  ['voices','AKOLA VOICES','people','Escucha y análisis de necesidades.'],
-  ['programas','Programas e Impacto','cap','Seguimiento de la formación y la participación.'],
-  ['analitica','Business Intelligence','bars','Indicadores y tendencias de impacto.'],
-  ['finanzas','Planificación Financiera','coins','Presupuestos y escenarios de recursos.'],
-  ['integracion','Integración y Gestión','link','Consulta y exportación de respuestas.']
+  ['voices','AKOLA VOICES','people','Registra lo que necesitan las participantes.'],
+  ['programas','Programas e Impacto','cap','Consulta cada programa y sus respuestas.'],
+  ['analitica','Business Intelligence','bars','Compara asistencia y necesidades.'],
+  ['finanzas','Planificación Financiera','coins','Prueba un cambio de presupuesto.'],
+  ['integracion','Integración y Gestión','link','Descarga las respuestas en CSV.']
 ];
 const programs = ['Joyería y diseño','Artesanía textil','Emprendimiento'];
 const topics = ['Capacitación','Herramientas y materiales','Oportunidades de empleo','Apoyo financiero'];
@@ -137,6 +144,7 @@ try {
 let stage = 'todos';
 let windowSize = 6;
 let voiceFilter = 'todos';
+let scenarioTopic = null;
 const app = document.querySelector('#app');
 const nav = document.querySelector('#nav');
 const dialog = document.querySelector('#response-dialog');
@@ -163,6 +171,9 @@ function panel(label,content,id='') {
   return '<section class="panel" '+(id?'tabindex="-1" data-section id="'+id+'"':'')+'><h2>'+label+'</h2>'+content+'</section>';
 }
 function pair(a,b) { return '<div class="grid">'+a+b+'</div>'; }
+function nextStep(message,label,href) {
+  return '<div class="next-step"><p>'+message+'</p><a class="secondary" href="'+href+'">'+label+' →</a></div>';
+}
 function table(headers,rows) {
   return '<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de '+headers[0].toLowerCase()+'"><table><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
     rows.map(row=>'<tr>'+row.map(item=>'<td>'+item+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -193,10 +204,11 @@ function donut(rows,center,label) {
   return '<div class="donut-flex"><div class="donut" style="--segments:'+stops+'"><div><strong>'+center+'</strong><small>'+label+'</small></div></div><div class="legend-list">'+
     rows.map(([name,value],i)=>'<div><span><i class="dot" style="--series:'+seriesColors[i]+'"></i>'+name+'</span><b>'+pct(value,total)+'%</b></div>').join('')+'</div></div>';
 }
-function needBars(rows) {
+function needBars(rows,showCounts=false) {
   return '<div class="bars">'+topics.map((topic,i)=>{
-    const share = pct(rows.filter(row=>row.topic===i).length,rows.length);
-    return '<div class="bar"><span>'+topic+'</span><div class="track" aria-hidden="true"><span style="width:'+share+'%"></span></div><b>'+share+'%</b></div>';
+    const count = rows.filter(row=>row.topic===i).length;
+    const share = pct(count,rows.length);
+    return '<div class="bar"><span>'+topic+'</span><div class="track" aria-hidden="true"><span style="width:'+share+'%"></span></div><b>'+ (showCounts?count:share+'%')+'</b></div>';
   }).join('')+'</div>';
 }
 const participation = [110,146,176,156,196,240];
@@ -211,7 +223,7 @@ function home() {
   return title('AKOLA <span>WEAVE</span>','Participación, empleo y presupuesto en un solo lugar.',openVoices)+
     stats([['people','1,248','Mujeres participantes'],['cap','42','Programas activos'],['work','68%','Inserción laboral']])+
     '<div class="section-head"><h2>Explora los módulos</h2></div><div class="modules">'+modules.slice(1).map(([id,label,symbol,description])=>
-    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b></a>').join('')+'</div>'+
+    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b><small>'+description+'</small></a>').join('')+'</div>'+
     fold('Ver gráficos de impacto',pair(panel('Evolución del impacto',chart([
       {name:'Capacitación',color:seriesColors[0],values:[45,54,62,70,78,87]},
       {name:'Empleo',color:seriesColors[1],values:[30,36,44,52,59,68]},
@@ -224,25 +236,31 @@ function voices() {
   const satisfaction = [['Muy satisfecha',56],['Satisfecha',31],['Neutral',8],['Insatisfecha',3],['Muy insatisfecha',2]];
   const recent = filtered.map(row=>[escapeHtml(row.date),'Participante '+String(all.length-all.indexOf(row)).padStart(2,'0'),'<span class="pill">'+programs[row.program]+'</span>',topics[row.topic],escapeHtml(row.note)]);
   const selector = '<label class="controls">Programa <select id="voice-filter"><option value="todos">Todos</option>'+options(programs)+'</select></label>';
-  const latest = '<ul class="simple-list">'+all.slice(0,3).map(row=>'<li>'+escapeHtml(row.note)+'<small>'+programs[row.program]+' · '+topics[row.topic]+'</small></li>').join('')+'</ul>';
-  return title('Akola Voices','Escucha a las participantes.','<button class="primary" id="add-response">＋ Registrar respuesta</button>','people','AKOLA VOICES')+
-    pair(panel('Últimas respuestas',latest),panel('¿Qué necesitan más?',needBars(all)))+
+  const latest = filtered.length?'<ul class="simple-list">'+filtered.slice(0,3).map(row=>'<li>'+escapeHtml(row.note)+'<small>'+programs[row.program]+' · '+topics[row.topic]+'</small></li>').join('')+'</ul>':'<p class="muted">Este programa aún no tiene respuestas.</p>';
+  return title('Akola Voices','Registra una necesidad y mira cómo cambia el resumen.','<button class="primary" id="add-response">＋ Registrar respuesta</button>','people','AKOLA VOICES')+
+    pair(panel('Últimas respuestas',latest),panel('¿Qué necesitan más?',needBars(filtered)+'<p class="muted">'+filtered.length+' respuestas'+(voiceFilter==='todos'?'':' de '+programs[voiceFilter])+'.</p>'))+
     fold('Ver todas las respuestas ('+all.length+')',selector+(recent.length?table(['Fecha','Participante','Programa','Tema','Respuesta'],recent):'<p class="muted">Este programa aún no tiene respuestas.</p>'),voiceFilter!=='todos')+
+    nextStep('Las respuestas nuevas actualizan los indicadores al guardarlas.','Ver indicadores','#analitica')+
     fold('Ver satisfacción',donut(satisfaction,'87%','satisfacción general'));
 }
 function impact() {
-  const rows = programData.filter(row=>stage==='todos'||row[3]===stage);
-  return title('Programas e impacto','Consulta las capacitaciones y su estado.','','cap','Programas e Impacto')+
+  const rows = programData.map((row,index)=>[...row,index]).filter(row=>stage==='todos'||row[3]===stage);
+  return title('Programas e impacto','Selecciona un programa para ver qué pidieron sus participantes.','','cap','Programas e Impacto')+
     panel('Programas recientes','<label class="controls">Estado <select id="stage"><option value="todos">Todos</option><option>En curso</option><option>Finalizado</option></select></label>'+
-    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status])=>[name,period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])),'program-list')+
+    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status,index])=>['<a class="program-link" href="#voices?programa='+index+'">'+name+'</a>',period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])),'program-list')+
     fold('Ver participación por área',donut(programShare,'1,024','participaciones'));
 }
 function analytics() {
   const labels = months.slice(-windowSize);
   const values = participation.slice(-windowSize);
-  return title('Indicadores','Compara la participación por período.','<label class="controls">Período <select id="period"><option value="6">Ene – Jun 2026</option><option value="3">Abr – Jun 2026</option></select></label>','bars','Business Intelligence')+
-    stats([['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del período'],['link',allResponses().length,'Respuestas de Akola Voices']])+
-    panel('Participación mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels),'analytics-trend')+
+  const responses = allResponses();
+  const counts = topics.map((_,i)=>responses.filter(row=>row.topic===i).length);
+  const leading = counts.indexOf(Math.max(...counts));
+  return title('Indicadores','Compara la asistencia y lo que piden las participantes.','<label class="controls">Período de asistencia <select id="period"><option value="6">Ene – Jun 2026</option><option value="3">Abr – Jun 2026</option></select></label>','bars','Business Intelligence')+
+    stats([['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del período'],['link',responses.length,'Respuestas de Akola Voices']])+
+    pair(panel('Asistencia mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels),'analytics-trend'),
+    panel('Necesidades según Akola Voices',needBars(responses,true)+'<p class="muted">Cantidad de respuestas por tema, sin filtro de fechas.</p>'))+
+    nextStep(topics[leading]+' está entre las necesidades más mencionadas ('+counts[leading]+' respuestas).','Simular una decisión','#finanzas?tema='+leading)+
     fold('Ver otros indicadores',table(['Indicador','Resultado'],[['Participación en capacitaciones','82%'],['Vinculación a producción artesanal','64%'],['Continuidad en los programas','71%']]));
 }
 const budgetItems = [['Capacitación',94500,68700],['Producción artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
@@ -252,6 +270,13 @@ const financeVariables = [
   {label:'Presupuesto de producción',base:73500,min:53500,max:103500,step:1000,unit:5000,effect:.13,currency:true},
   {label:'Participación en el programa',base:70,min:40,max:100,step:1,unit:10,effect:.28},
   {label:'Sobrecosto de insumos',base:10,min:0,max:35,step:1,unit:5,effect:-.22}
+];
+const rangeNotes = ['Fondos para cursos y talleres.','Fondos para producir más piezas.','Porcentaje de participantes que asiste.','Cuánto sube el costo de los materiales.'];
+const scenarios = [
+  {index:0,value:99500,label:'Añadir Bs 5,000 para capacitación'},
+  {index:1,value:78500,label:'Añadir Bs 5,000 para producción'},
+  {index:2,value:80,label:'Probar una asistencia del 80%'},
+  {index:3,value:5,label:'Probar un sobrecosto del 5%'}
 ];
 const baseProbability = .60;
 const baseLogit = Math.log(baseProbability/(1-baseProbability));
@@ -305,9 +330,12 @@ function financeModel() {
   const inputs = financeVariables.map((variable,i)=>
     '<div class="model-input"><label for="model-'+i+'"><span>'+variable.label+'</span><output id="model-value-'+i+'">'+
     modelValue(variable,financeValues[i])+'</output></label><input class="range" type="range" id="model-'+i+'" data-model="'+i+'" min="'+variable.min+
-    '" max="'+variable.max+'" step="'+variable.step+'" value="'+financeValues[i]+'"></div>').join('');
+    '" max="'+variable.max+'" step="'+variable.step+'" value="'+financeValues[i]+'" aria-describedby="range-note-'+i+'">'+
+    '<small class="range-note" id="range-note-'+i+'">'+rangeNotes[i]+'</small></div>').join('');
+  const suggestion = scenarioTopic===null?'':'<div class="scenario-tip"><div><strong>Desde Akola Voices: '+topics[scenarioTopic]+'</strong>'+
+    '<p>Prueba este escenario de ejemplo desde los valores base.</p></div><button class="secondary" type="button" id="apply-scenario">'+scenarios[scenarioTopic].label+'</button></div>';
   return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>Simula un cambio</h2>'+
-    '<button class="secondary" type="button" id="reset-model">Restablecer</button></div>'+
+    '<button class="secondary" type="button" id="reset-model">Restablecer</button></div>'+suggestion+
     '<div class="model-grid"><div class="model-inputs">'+inputs+'</div><div class="model-results" aria-live="polite"><div id="model-result">'+modelResult()+
     '</div><p class="model-example" id="model-example">'+modelExample()+'</p></div></div>'+
     fold('Ver efecto por variable','<p class="muted">Regresión logística con coeficientes de ejemplo. p.p. significa puntos porcentuales.</p><div id="model-effects">'+modelEffects()+'</div>')+'</section>';
@@ -344,17 +372,18 @@ function financeTable() {
   }));
 }
 function finance() {
-  return title('Planificación financiera','Prueba cómo cambia el resultado al mover los controles.','','coins','Planificación Financiera')+
+  return title('Planificación financiera','Mueve un control para ver cómo cambia la probabilidad estimada.','','coins','Planificación Financiera')+
     financeModel()+fold('Ver presupuesto y ejecución','<div id="finance-totals">'+financeTotals()+'</div>'+
-    pair(panel('Presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>'),panel('Ejecución por programa','<div id="finance-table">'+financeTable()+'</div>')));
+    pair(panel('Presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>'),panel('Ejecución por programa','<div id="finance-table">'+financeTable()+'</div>')))+
+    nextStep('Puedes revisar las respuestas originales en Excel.','Ir a exportar','#integracion');
 }
 function integration() {
-  return title('Exportar datos','Descarga las respuestas de Akola Voices.','<button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button>','link','Integración y Gestión')+
+  return title('Exportar datos','Lleva a Excel el programa, tema y comentario de cada respuesta.','<button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button>','link','Integración y Gestión')+
     fold('Ver el recorrido de la demo','<div class="flow"><span>Akola Voices</span> → <span>Indicadores</span> → <span>Planificación</span></div>');
 }
 const views = {inicio:home,voices,programas:impact,analitica:analytics,finanzas:finance,integracion:integration};
 function render(focus=false) {
-  const candidate = location.hash.slice(1);
+  const candidate = location.hash.slice(1).split('?')[0];
   const active = Object.hasOwn(views,candidate)?candidate:'inicio';
   nav.innerHTML = modules.map(([id,label,symbol])=>'<a href="#'+id+'" '+(id===active?'aria-current="page"':'')+'>'+icon(symbol)+label+'</a>').join('');
   app.innerHTML = views[active]();
@@ -388,12 +417,33 @@ function downloadResponses() {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-window.addEventListener('hashchange',()=>render(true));
+function openRoute(focus=false) {
+  const [route,query] = location.hash.slice(1).split('?');
+  const params = new URLSearchParams(query);
+  if (route==='voices') {
+    const program = params.get('programa');
+    voiceFilter = /^\d$/.test(program??'')&&programs[Number(program)]?program:'todos';
+  }
+  if (route==='finanzas') {
+    const topic = params.get('tema');
+    scenarioTopic = /^\d$/.test(topic??'')&&scenarios[Number(topic)]?Number(topic):null;
+  }
+  render(focus);
+}
+window.addEventListener('hashchange',()=>openRoute(true));
 app.addEventListener('click',event=>{
-  if (event.target.id==='add-response') dialog.showModal();
-  if (event.target.id==='reset-model') {
+  if (event.target.id==='add-response') {
+    if (voiceFilter!=='todos') document.querySelector('#form-program').value = voiceFilter;
+    dialog.showModal();
+  }
+  if (event.target.id==='reset-model'||event.target.id==='apply-scenario') {
     financeValues = financeVariables.map(variable=>variable.base);
     lastFinanceVariable = null;
+    if (event.target.id==='apply-scenario') {
+      const {index,value} = scenarios[scenarioTopic];
+      financeValues[index] = value;
+      lastFinanceVariable = index;
+    }
     refreshBudget();
     refreshModel();
   }
@@ -450,7 +500,7 @@ document.querySelector('#response-form').addEventListener('submit',event=>{
   let message = 'Respuesta guardada en esta demo.';
   try { localStorage.setItem(key,JSON.stringify(entries)); }
   catch { message = 'Respuesta registrada durante esta sesión.'; }
-  voiceFilter = 'todos';
+  if (voiceFilter!=='todos') voiceFilter = String(program);
   form.reset();
   dialog.close();
   render();
@@ -458,7 +508,7 @@ document.querySelector('#response-form').addEventListener('submit',event=>{
   notify(message);
 });
 document.querySelector('#response-form').elements.note.addEventListener('input',event=>event.target.setCustomValidity(''));
-render();
+openRoute();
 </script>
 </body>
 </html>
