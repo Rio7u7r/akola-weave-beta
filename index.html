@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akola Weave � Beta</title>
+<meta name="description" content="Prototipo acad�mico de inteligencia de impacto social para Akola Uganda.">
+<style>
+:root{--wine:#68143d;--dark:#331024;--gold:#ad741e;--lilac:#ac7599;--ink:#211821;--muted:#645964;--line:#e9e1e7;--rose:#f5ecf3;--cream:#f8f2ea;--paper:#fff;--bg:#fcfafb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}button,select,input,textarea{font:inherit}button,a,select{touch-action:manipulation}a{color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}h1,h2,h3,p{margin:0}.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:24px 15px;background:#faf5f7;border-right:1px solid var(--line);overflow:hidden}.brand{text-align:center;padding:0 0 22px}.brand svg{display:block;margin:0 auto 3px}.brand b{font:34px/1 Georgia,serif;letter-spacing:.04em;color:#1f151b}.brand strong{display:block;margin-top:18px;font-size:14px}.brand small,.muted{color:var(--muted)}nav{display:grid;gap:5px}nav a{text-decoration:none;padding:10px 12px;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}nav a:hover{background:var(--rose)}nav a[aria-current]{background:var(--wine);color:#fff}.icon{width:21px;height:21px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.side-foot{margin-top:auto;padding:13px 6px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.weave{margin:12px 0 0;color:#b98b4f;opacity:.34;width:115px;height:36px;background:repeating-linear-gradient(45deg,transparent 0 9px,currentColor 10px 13px,transparent 14px 21px),repeating-linear-gradient(-45deg,transparent 0 9px,currentColor 10px 13px,transparent 14px 21px);mask-image:linear-gradient(90deg,#000,transparent)}
+.workspace{max-width:1600px;width:100%;margin:auto;padding:0 26px 24px;align-self:start}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);min-height:65px}.org{display:flex;align-items:center;gap:9px;font-weight:700}.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff;font-size:12px}.top-note{color:var(--muted);font-size:12px}
+.title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:25px 0 18px}.title h1{font-size:clamp(25px,3.6vw,43px);letter-spacing:-.043em;color:var(--wine);line-height:1.12}.title .home{color:var(--dark)}.title h1 span{color:var(--gold)}.title p{color:var(--muted);margin-top:5px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:9px 13px;font-weight:650;text-decoration:none;white-space:nowrap}.primary{background:var(--wine);border:1px solid var(--wine);color:#fff}.primary:hover{background:#4f0f2e}.secondary{background:#fff;border:1px solid var(--line);color:var(--wine)}.secondary:hover{background:var(--rose)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:15px}.stat{background:var(--rose);border-radius:12px;padding:13px;display:flex;align-items:center;gap:11px;min-width:0}.stat:nth-child(even){background:var(--cream)}.stat .glyph{width:39px;height:39px;border-radius:50%;background:#ecdbe7;color:var(--wine);display:grid;place-items:center;flex:none}.stat:nth-child(even) .glyph{background:#f1e4d2;color:#935b0e}.stat strong{display:block;font-size:clamp(19px,2.2vw,28px);letter-spacing:-.045em;line-height:1.1}.stat small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:13px;margin-bottom:13px}.panel{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:13px;min-width:0}.panel h2,.section-head h2{font-size:17px;margin-bottom:10px;line-height:1.25}.chart{width:100%;height:auto;display:block}.chart text{font:11px "Segoe UI",sans-serif;fill:#655664}.legend{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:12px;color:var(--muted);padding-top:6px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--series);margin-right:6px}.donut-flex{display:flex;align-items:center;gap:15px;min-height:150px}.donut{display:grid;place-items:center;flex:none;width:clamp(100px,13vw,142px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--segments));padding:16px}.donut div{display:grid;align-content:center;text-align:center;background:#fff;width:100%;height:100%;border-radius:50%;line-height:1.2}.donut strong{font-size:20px}.donut small{font-size:10px;color:var(--muted)}.legend-list{flex:1;min-width:0}.legend-list div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}.legend-list div:last-child{border:0}.modules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.module{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--wine);transition:transform .15s,border-color .15s}.module:hover{transform:translateY(-3px);border-color:var(--lilac)}.module b{line-height:1.25}.module small{color:var(--muted)}.module .arrow{margin-top:auto;text-align:right;font-size:20px;line-height:1}
+.bars{display:grid;gap:12px;padding:8px 0}.bar{display:grid;grid-template-columns:1.2fr 1fr 42px;align-items:center;gap:8px;font-size:13px}.track{height:8px;border-radius:99px;background:var(--rose);overflow:hidden}.track span{display:block;height:100%;border-radius:inherit;background:var(--wine)}.table-scroll{overflow:auto}.table-scroll:focus-visible{outline:2px solid var(--gold)}table{border-collapse:collapse;width:100%;min-width:470px;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}tr:last-child td{border:0}.pill{display:inline-block;border-radius:5px;padding:2px 7px;background:var(--rose);color:var(--wine);white-space:nowrap}.pill.done{background:#e8f1e2;color:#31522a}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:5px;font-weight:600}.field input,.field select,.field textarea,select{border:1px solid #d9cbd6;border-radius:8px;background:#fff;color:var(--ink);padding:8px}.field textarea{resize:vertical}.range{width:100%;accent-color:var(--wine);margin:12px 0}.check{display:flex;align-items:flex-start;gap:8px;padding:8px 0}.check input{accent-color:var(--wine);margin-top:4px}.form{display:grid;gap:13px}.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:7px}.status{min-height:24px;color:var(--wine);font-size:13px}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.flow span{padding:7px 10px;background:var(--rose);border-radius:7px;color:var(--wine);font-weight:600}dialog{width:min(480px,calc(100vw - 24px));border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink);box-shadow:0 24px 75px #33102435}dialog::backdrop{background:#2d14276e}dialog h2{color:var(--wine)}.toast{position:fixed;right:20px;bottom:18px;padding:10px 15px;background:var(--wine);color:#fff;border-radius:8px;z-index:2}.toast:empty{display:none}
+@media(max-width:1120px){.shell{grid-template-columns:176px minmax(0,1fr)}.workspace{padding-inline:18px}.stat{padding:10px;gap:7px}.stat .glyph{width:32px;height:32px}.modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.donut-flex{min-height:125px}}
+@media(max-width:620px){.shell{display:block}.side{position:static;height:auto;padding:10px 12px;overflow:visible}.brand{display:flex;align-items:center;gap:7px;padding:0 0 8px;text-align:left}.brand svg{margin:0;width:24px;height:24px}.brand b{font-size:20px}.brand strong,.brand small,.side-foot,.weave{display:none}nav{display:flex;overflow:auto;padding-bottom:4px}nav a{white-space:nowrap;padding:7px 9px;font-size:12px}nav a .icon{width:16px;height:16px}.workspace{padding-inline:12px}.top{min-height:48px}.title{align-items:flex-start;flex-direction:column;margin-top:17px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.stat small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m7 12 17 17m-12-22 17 17M7 24 24 7M12 29 29 12m-25 6 14 14 14-14L18 4Z" stroke="#331024" stroke-width="2.2"/></svg><b>AKOLA</b><strong>AKOLA WEAVE</strong><small>Impact Intelligence Platform</small></div>
+<nav id="nav" aria-label="M�dulos"></nav>
+<div class="side-foot">Proyecto acad�mico � Trabajo digno<div class="weave" aria-hidden="true"></div></div>
+</aside>
+<div class="workspace">
+<header class="top"><div class="org"><span class="avatar" aria-hidden="true">AU</span> Akola Uganda</div><span class="top-note">Beta � Datos simulados</span></header>
+<main id="app"></main>
+</div>
+</div>
+<dialog id="response-dialog" aria-labelledby="dialog-title">
+<form id="response-form" class="form">
+<h2 id="dialog-title">Registrar respuesta</h2>
+<p class="muted">Para la demostraci�n, usa una observaci�n ficticia y evita incluir nombres o datos personales.</p>
+<label class="field">Programa<select name="program" id="form-program"></select></label>
+<label class="field">Necesidad principal<select name="topic" id="form-topic"></select></label>
+<label class="field">Comentario<textarea name="note" rows="3" maxlength="180" required placeholder="Ej. Ser�a �til organizar m�s talleres pr�cticos."></textarea></label>
+<div class="actions"><button type="button" class="secondary" id="cancel">Cancelar</button><button class="primary">Guardar respuesta</button></div>
+</form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const paths = {
+  home:'M3 10.8 12 3l9 7.8V21h-6v-6H9v6H3Z',
+  people:'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9M14 4.2a4 4 0 0 1 0 7.6M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+  cap:'m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6m4-2v7',
+  bars:'M3 21h18M5 18v-5h3v5m3 0V9h3v9m3 0V4h3v14',
+  coins:'M3 6c0-3 12-3 12 0s-12 3-12 0Zm0 0v12c0 3 12 3 12 0V6M3 10c0 3 12 3 12 0M3 14c0 3 12 3 12 0m12-7c4 0 6 1 6 2v9c0 2-3 3-6 3m0-9c3 0 6-1 6-3m-6 7c3 0 6-1 6-3',
+  link:'M10 14l4-4m-6 6-2 2a3 3 0 0 1-4-4l5-5a3 3 0 0 1 4 0m2 6a3 3 0 0 0 4 0l5-5a3 3 0 0 0-4-4l-2 2',
+  work:'M8 7V4h8v3M3 7h18v13H3zM3 12h18m-10 0v2h2v-2'
+};
+function icon(name) {
+  return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+}
+const modules = [
+  ['inicio','Inicio','home',''],
+  ['voices','AKOLA VOICES','people','Escucha y an�lisis de necesidades.'],
+  ['programas','Programas e Impacto','cap','Seguimiento de la formaci�n y la participaci�n.'],
+  ['analitica','Business Intelligence','bars','Indicadores y tendencias de impacto.'],
+  ['finanzas','Planificaci�n Financiera','coins','Presupuestos y escenarios de recursos.'],
+  ['integracion','Integraci�n y Gesti�n','link','Consulta y exportaci�n de respuestas.']
+];
+const programs = ['Joyer�a y dise�o','Artesan�a textil','Emprendimiento'];
+const topics = ['Capacitaci�n','Herramientas y materiales','Oportunidades de empleo','Apoyo financiero'];
+const seriesColors = ['#68143d','#bf852f','#ac7599','#e6d2bc'];
+const seed = [
+  [0,0,'Solicita m�s talleres pr�cticos.'],[1,1,'Necesita insumos de mejor calidad.'],
+  [2,2,'Pregunta por ferias y canales de venta.'],[0,0,'Propone horarios alternativos para los talleres.'],
+  [1,1,'Sugiere disponer de herramientas compartidas.'],[2,3,'Le interesan ejercicios de ahorro.'],
+  [0,0,'Pide sesiones de pr�ctica guiada.'],[1,0,'Quiere aprender t�cnicas de acabado.'],
+  [2,2,'Propone una feria local.'],[0,0,'Sugiere un taller de dise�o.'],
+  [1,1,'Pide un espacio para organizar los insumos.'],[2,0,'Participar�a en un taller de costos.']
+].map(([program,topic,note],i)=>({program,topic,note,date:'2026-06-'+String(26-i).padStart(2,'0')}));
+const key = 'akola-weave-voices-v1';
+let entries = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(saved)) entries = saved.filter(row => row && programs[row.program] && topics[row.topic] && typeof row.note === 'string' && typeof row.date === 'string');
+} catch {}
+let stage = 'todos';
+let windowSize = 6;
+let adjustment = 0;
+let voiceFilter = 'todos';
+let checkmarks = [true,false,false];
+const app = document.querySelector('#app');
+const nav = document.querySelector('#nav');
+const dialog = document.querySelector('#response-dialog');
+let feedbackTimer;
+const num = n => new Intl.NumberFormat('en-US').format(n);
+const pct = (value,total) => total ? Math.round(100*value/total) : 0;
+const money = n => 'Bs '+num(n);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const allResponses = () => [...entries,...seed];
+const options = values => values.map((value,i)=>'<option value="'+i+'">'+value+'</option>').join('');
+document.querySelector('#form-program').innerHTML = options(programs);
+document.querySelector('#form-topic').innerHTML = options(topics);
+function title(name,description,action='',home=false) {
+  return '<div class="title"><div><h1 tabindex="-1" class="'+(home?'home':'')+'">'+name+'</h1><p>'+description+'</p></div>'+action+'</div>';
+}
+function stats(items) {
+  return '<div class="stats">'+items.map(([symbol,value,label])=>'<div class="stat"><span class="glyph">'+icon(symbol)+'</span><div><strong>'+value+'</strong><small>'+label+'</small></div></div>').join('')+'</div>';
+}
+function panel(label,content) {
+  return '<section class="panel"><h2>'+label+'</h2>'+content+'</section>';
+}
+function pair(a,b) { return '<div class="grid">'+a+b+'</div>'; }
+function table(headers,rows) {
+  return '<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de '+headers[0].toLowerCase()+'"><table><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr>'+row.map(item=>'<td>'+item+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const months = ['Ene','Feb','Mar','Abr','May','Jun'];
+function chart(lines,max,labels=months,unit='',bars=null) {
+  const x = i => 47+i*398/(labels.length-1);
+  const y = v => 145-116*v/max;
+  const ticks = [0,.25,.5,.75,1];
+  const chartDescription = [...lines,...(bars?[bars]:[])].map(line=>line.name+': '+line.values.join(', ')).join('. ');
+  return '<svg class="chart" viewBox="0 0 480 173" role="img" aria-label="'+escapeHtml(labels.join(', ')+'. '+chartDescription+unit)+'">'+ticks.map(t=>'<path d="M47 '+y(t*max)+'H445" stroke="#ece6eb"/><text x="41" y="'+(y(t*max)+4)+'" text-anchor="end">'+Math.round(t*max)+unit+'</text>').join('')+
+    labels.map((label,i)=>'<text x="'+x(i)+'" y="165" text-anchor="middle">'+label+'</text>').join('')+
+    (bars?bars.values.map((v,i)=>'<rect x="'+(x(i)-12)+'" y="'+y(v)+'" width="24" height="'+(145-y(v))+'" rx="3" fill="'+bars.color+'" opacity=".78"/>').join(''):'')+
+    lines.map(({values,color},j)=>{
+      const points = values.map((v,i)=>x(i)+','+y(v));
+      const area = j===0&&!bars?'<polygon points="'+x(0)+',145 '+points.join(' ')+' '+x(values.length-1)+',145" fill="'+color+'" opacity=".09"/>':'';
+      return area+'<polyline fill="none" stroke="'+color+'" stroke-width="2.6" points="'+points.join(' ')+'"/>'+values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.1" fill="#fff" stroke="'+color+'" stroke-width="1.8"><title>'+labels[i]+': '+v+unit+'</title></circle>').join('');
+    }).join('')+'</svg><div class="legend">'+[...lines,...(bars?[bars]:[])].map(s=>'<span><i class="dot" style="--series:'+s.color+'"></i>'+s.name+'</span>').join('')+'</div>';
+}
+function donut(rows,center,label) {
+  const total = rows.reduce((sum,row)=>sum+row[1],0);
+  let offset = 0;
+  const stops = rows.map((row,i)=>{
+    const start = offset;
+    offset += total ? 100*row[1]/total : 0;
+    return seriesColors[i]+' '+start+'% '+offset+'%';
+  }).join(',');
+  return '<div class="donut-flex"><div class="donut" style="--segments:'+stops+'"><div><strong>'+center+'</strong><small>'+label+'</small></div></div><div class="legend-list">'+
+    rows.map(([name,value],i)=>'<div><span><i class="dot" style="--series:'+seriesColors[i]+'"></i>'+name+'</span><b>'+pct(value,total)+'%</b></div>').join('')+'</div></div>';
+}
+function needBars(rows) {
+  return '<div class="bars">'+topics.map((topic,i)=>{
+    const share = pct(rows.filter(row=>row.topic===i).length,rows.length);
+    return '<div class="bar"><span>'+topic+'</span><div class="track" aria-hidden="true"><span style="width:'+share+'%"></span></div><b>'+share+'%</b></div>';
+  }).join('')+'</div>';
+}
+const participation = [110,146,176,156,196,240];
+const programData = [
+  ['Capacitaci�n en joyer�a y dise�o','Abr - Jun 2026',220,'En curso'],
+  ['Capacitaci�n en artesan�a textil','Mar - May 2026',198,'Finalizado'],
+  ['Gesti�n del emprendimiento','Feb - Abr 2026',176,'Finalizado']
+];
+const openVoices = '<a class="primary" href="#voices">Explorar Akola Voices </a>';
+const programShare = [['Joyer�a y dise�o',430],['Artesan�a textil',358],['Emprendimiento',236]];
+function home() {
+  return title('AKOLA <span>WEAVE</span>','Inteligencia de impacto para la capacitaci�n, el empleo digno y la autonom�a econ�mica.',openVoices,true)+
+    stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones realizadas'],['work','68%','Inserci�n laboral'],['link',allResponses().length,'Respuestas en Akola Voices']])+
+    pair(panel('Evoluci�n del impacto de los programas',chart([
+      {name:'Capacitaci�n',color:seriesColors[0],values:[45,54,62,70,78,87]},
+      {name:'Empleo',color:seriesColors[1],values:[30,36,44,52,59,68]},
+      {name:'Autonom�a econ�mica',color:seriesColors[2],values:[12,16,22,26,30,32]}
+    ],100,months,'%')),panel('Participaci�n por programa',donut(programShare,'1,024','participaciones')))+
+    '<div class="section-head"><h2>M�dulos de AKOLA WEAVE</h2></div><div class="modules">'+modules.slice(1).map(([id,label,symbol,description])=>
+    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b><small>'+description+'</small><span class="arrow" aria-hidden="true"></span></a>').join('')+'</div>';
+}
+function voices() {
+  const all = allResponses();
+  const filtered = voiceFilter==='todos'?all:all.filter(row=>row.program===Number(voiceFilter));
+  const distribution = programs.map((program,i)=>[program,all.filter(row=>row.program===i).length]);
+  const recent = filtered.map(row=>[escapeHtml(row.date),'<span class="pill">'+programs[row.program]+'</span>',topics[row.topic],escapeHtml(row.note)]);
+  const selector = '<label class="controls">Programa <select id="voice-filter"><option value="todos">Todos</option>'+options(programs)+'</select></label>';
+  return title('AKOLA VOICES','La voz de las mujeres en el centro de las decisiones.','<button class="primary" id="add-response">+ Registrar respuesta</button>')+
+    stats([['people',all.length,'Respuestas de muestra'],['cap',programs.length,'Programas consultados'],['bars',topics.length,'Necesidades evaluadas'],['link',entries.length,'Respuestas a�adidas']])+
+    pair(panel('Principales necesidades identificadas',needBars(all)),panel('Respuestas por programa',donut(distribution,all.length,'respuestas')))+
+    panel('�ltimas respuestas',selector+(recent.length?table(['Fecha','Programa','Tema','Respuesta'],recent):'<p class="muted">Este programa a�n no tiene respuestas.</p>'));
+}
+function impact() {
+  const rows = programData.filter(row=>stage==='todos'||row[3]===stage);
+  return title('Program &amp; Impact Intelligence','Seguimiento de la formaci�n y la producci�n artesanal.')+
+    stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones realizadas'],['bars','1,024','Participaciones en capacitaci�n'],['work','796','Vinculadas a la producci�n']])+
+    pair(panel('Participaci�n en capacitaciones',chart([{name:'Participaciones',color:seriesColors[0],values:participation}],250)),panel('Participaci�n por �rea',donut(programShare,'1,024','participaciones')))+
+    panel('Programas recientes','<label class="controls">Estado <select id="stage"><option value="todos">Todos</option><option>En curso</option><option>Finalizado</option></select></label>'+
+    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status])=>[name,period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])));
+}
+function analytics() {
+  const labels = months.slice(-windowSize);
+  const values = participation.slice(-windowSize);
+  return title('Business Intelligence &amp; Analytics','An�lisis de participaci�n y vinculaci�n a la producci�n.','<label class="controls">Periodo <select id="period"><option value="6">Ene - Jun 2026</option><option value="3">Abr - Jun 2026</option></select></label>')+
+    stats([['people','1,248','Participantes del semestre'],['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del periodo'],['work','64%','Vinculaci�n a producci�n'],['link',allResponses().length,'Respuestas en Akola Voices']])+
+    pair(panel('Participaci�n mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels)),panel('Necesidades recogidas en Akola Voices',needBars(allResponses())))+
+    pair(panel('Vinculaci�n a producci�n artesanal',chart([],1000,labels,'',{name:'Mujeres vinculadas, acumulado',color:seriesColors[2],values:[480,565,610,685,730,796].slice(-windowSize)})),panel('Indicadores del semestre',table(['Indicador','Resultado'],[['Participaci�n en capacitaciones','82%'],['Vinculaci�n a producci�n artesanal','64%'],['Continuidad en los programas','71%']])));
+}
+const budgetItems = [['Capacitaci�n',94500,68700],['Producci�n artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
+const executed = budgetItems.reduce((sum,row)=>sum+row[2],0);
+function financeTotals() {
+  const total = 210000+adjustment;
+  return stats([['coins',money(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecuci�n presupuestaria'],['cap','3','Programas activos'],['work',money(total-executed),'Recursos disponibles']]);
+}
+function financeTable() {
+  return table(['Programa','Presupuesto','Ejecutado','Ejecuci�n'],budgetItems.map(([name,base,spent],i)=>{
+    const budget = base+(i===0?adjustment:0);
+    return [name,money(budget),money(spent),pct(spent,budget)+'%'];
+  }));
+}
+function finance() {
+  const actions = ['Ajustar recursos de capacitaci�n','Planificar la siguiente fase de producci�n','Evaluar nuevas necesidades de recursos'];
+  return title('Financial &amp; Strategic Planning','Seguimiento del presupuesto y simulaci�n de recursos.')+
+    '<div id="finance-totals">'+financeTotals()+'</div>'+
+    pair(panel('Ejecuci�n presupuestaria mensual',chart([{name:'Presupuestado',color:seriesColors[1],values:[28,32,34,35,39,42]}],50,months,'k',{name:'Ejecutado',color:seriesColors[0],values:[18,21,25,23,30,34.5]})),
+    panel('Escenario de capacitaci�n','<label class="field" for="budget">Ajuste del presupuesto de capacitaci�n <output id="adjustment">'+money(adjustment)+'</output></label><input class="range" type="range" id="budget" min="-20000" max="30000" step="1000" value="'+adjustment+'"><p class="muted">El ajuste actualiza el presupuesto, los recursos disponibles y la ejecuci�n porcentual del escenario.</p>'))+
+    pair(panel('Programas y presupuesto','<div id="finance-table">'+financeTable()+'</div>'),panel('Pr�ximas acciones estrat�gicas',actions.map((action,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(checkmarks[i]?'checked':'')+'> '+action+'</label>').join('')));
+}
+function integration() {
+  return title('Digital Solutions &amp; Integration','Consulta el flujo de informaci�n y exporta las respuestas de la demostraci�n.')+
+    panel('Flujo de informaci�n','<div class="flow"><span>Akola Voices</span>  <span>Programas</span>  <span>Indicadores</span>  <span>Planificaci�n</span></div><p class="muted">Las respuestas de pr�ctica se guardan en este navegador. El archivo CSV re�ne las respuestas iniciales y las que agregues.</p><div class="actions"><button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button></div>');
+}
+const views = {inicio:home,voices,programas:impact,analitica:analytics,finanzas:finance,integracion:integration};
+function render(focus=false) {
+  const candidate = location.hash.slice(1);
+  const active = Object.hasOwn(views,candidate)?candidate:'inicio';
+  nav.innerHTML = modules.map(([id,label,symbol])=>'<a href="#'+id+'" '+(id===active?'aria-current="page"':'')+'>'+icon(symbol)+label+'</a>').join('');
+  app.innerHTML = views[active]();
+  for (const [id,value] of [['voice-filter',voiceFilter],['stage',stage],['period',windowSize]]) {
+    const element = document.getElementById(id);
+    if (element) element.value = value;
+  }
+  if (focus) app.querySelector('h1').focus({preventScroll:true});
+}
+function notify(message) {
+  const toast = document.querySelector('#toast');
+  toast.textContent = message;
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(()=>{toast.textContent='';},3300);
+}
+function downloadResponses() {
+  const csvField = value => {
+    const raw = String(value);
+    const safe = /^[\s]*[=+\-@]/.test(raw) || /^[\t\r\n]/.test(raw) ? "'"+raw : raw;
+    return '"'+safe.replace(/"/g,'""')+'"';
+  };
+  const rows = [['Fecha','Programa','Necesidad','Comentario'],...allResponses().map(row=>[row.date,programs[row.program],topics[row.topic],row.note])];
+  const blob = new Blob(['\ufeff'+rows.map(row=>row.map(csvField).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'akola-voices-demo.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+window.addEventListener('hashchange',()=>render(true));
+app.addEventListener('click',event=>{
+  if (event.target.id==='add-response') dialog.showModal();
+  if (event.target.id==='export') downloadResponses();
+});
+app.addEventListener('change',event=>{
+  const input = event.target;
+  if (input.dataset.check!==undefined) {
+    checkmarks[Number(input.dataset.check)] = input.checked;
+    return;
+  }
+  if (input.id==='stage') stage = input.value;
+  else if (input.id==='period') windowSize = Number(input.value);
+  else if (input.id==='voice-filter') voiceFilter = input.value;
+  else return;
+  render();
+  document.getElementById(input.id).focus({preventScroll:true});
+});
+app.addEventListener('input',event=>{
+  if (event.target.id!=='budget') return;
+  adjustment = Number(event.target.value);
+  document.querySelector('#adjustment').textContent = money(adjustment);
+  document.querySelector('#finance-totals').innerHTML = financeTotals();
+  document.querySelector('#finance-table').innerHTML = financeTable();
+});
+document.querySelector('#cancel').addEventListener('click',()=>dialog.close());
+document.querySelector('#response-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const note = data.get('note').trim();
+  if (!note) {
+    form.elements.note.setCustomValidity('Escribe un comentario.');
+    form.elements.note.reportValidity();
+    return;
+  }
+  const program = Number(data.get('program'));
+  entries.unshift({program,topic:Number(data.get('topic')),note,date:new Intl.DateTimeFormat('sv-SE').format(new Date())});
+  let message = 'Respuesta guardada en esta demo.';
+  try { localStorage.setItem(key,JSON.stringify(entries)); }
+  catch { message = 'Respuesta registrada durante esta sesi�n.'; }
+  voiceFilter = 'todos';
+  form.reset();
+  dialog.close();
+  render();
+  document.getElementById('add-response').focus();
+  notify(message);
+});
+document.querySelector('#response-form').elements.note.addEventListener('input',event=>event.target.setCustomValidity(''));
+render();
+</script>
+</body>
+</html>
