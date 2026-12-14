@@ -67,6 +67,19 @@
 .scenario-tip strong{display:block;font-size:14px}
 .range-note{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
 .program-link{color:var(--wine);text-underline-offset:3px}
+.prediction-goal{margin-top:5px;font-size:13px;color:var(--muted)}
+.scenario-actions{display:flex;gap:6px;flex-wrap:wrap}
+.scenario-actions button{white-space:normal;text-align:left;padding:6px 9px;font-size:12px}
+.prediction-caption{font-size:12px;color:var(--muted)}
+.prediction-values{display:flex;gap:14px;align-items:center;margin:7px 0}
+.prediction-values div{min-width:0}.prediction-values span{display:block;font-size:12px}
+.prediction-values b{font-size:22px;color:var(--muted)}
+.prediction-values strong{font-size:clamp(25px,4vw,40px);line-height:1.1}
+.prediction-arrow{color:var(--gold)}
+.model-results .prediction-bars .track{margin:5px 0}
+.model-results .prediction-bars .track::after{display:none}
+.prediction-bars .base-bar span{background:#99758d}
+.prediction-delta{margin-top:6px}
 @media(min-width:851px){.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 @media(max-width:850px){.model-grid{grid-template-columns:1fr}}
 @media(max-width:430px){.model-inputs{grid-template-columns:1fr}}
@@ -297,9 +310,12 @@ function probabilityChange(change) {
 }
 function modelResult() {
   const current = probability(financeValues);
-  return '<span>Probabilidad de cumplir la meta de producción</span><strong>'+decimal.format(current*100)+'%</strong>'+
-    '<div class="track" aria-hidden="true"><span style="width:'+current*100+'%"></span></div>'+
-    '<span>Base: 60,0% · Cambio: <b>'+probabilityChange(current-baseProbability)+'</b></span>';
+  return '<div class="prediction-caption">Probabilidad de alcanzar la meta</div>'+
+    '<div class="prediction-values"><div><span>Base</span><b>60,0%</b></div><span class="prediction-arrow" aria-hidden="true">→</span>'+
+    '<div><span>Tu escenario</span><strong>'+decimal.format(current*100)+'%</strong></div></div>'+
+    '<div class="prediction-bars" aria-hidden="true"><div class="track base-bar"><span style="width:'+baseProbability*100+'%"></span></div>'+
+    '<div class="track"><span style="width:'+current*100+'%"></span></div></div>'+
+    '<p class="prediction-delta"><b>'+probabilityChange(current-baseProbability)+'</b> frente a la base.</p>';
 }
 function modelExample() {
   if (lastFinanceVariable===null) return 'Mueve un control para ver su efecto.';
@@ -332,12 +348,16 @@ function financeModel() {
     modelValue(variable,financeValues[i])+'</output></label><input class="range" type="range" id="model-'+i+'" data-model="'+i+'" min="'+variable.min+
     '" max="'+variable.max+'" step="'+variable.step+'" value="'+financeValues[i]+'" aria-describedby="range-note-'+i+'">'+
     '<small class="range-note" id="range-note-'+i+'">'+rangeNotes[i]+'</small></div>').join('');
-  const suggestion = scenarioTopic===null?'':'<div class="scenario-tip"><div><strong>Desde Akola Voices: '+topics[scenarioTopic]+'</strong>'+
-    '<p>Prueba este escenario de ejemplo desde los valores base.</p></div><button class="secondary" type="button" id="apply-scenario">'+scenarios[scenarioTopic].label+'</button></div>';
-  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>Simula un cambio</h2>'+
+  const example = scenarios[scenarioTopic??0];
+  const suggestion = '<div class="scenario-tip"><div><strong>'+(scenarioTopic===null?'Prueba un ejemplo':'Desde Akola Voices: '+topics[scenarioTopic])+'</strong>'+
+    '<p>Cada ejemplo parte del escenario base.</p></div><div class="scenario-actions">'+
+    '<button class="secondary" type="button" data-prediction="example">'+example.label+'</button>'+
+    '<button class="secondary" type="button" data-prediction="cost">Subir el sobrecosto al 15%</button></div></div>';
+  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><div><h2>Predicción de producción</h2>'+
+    '<p class="prediction-goal">Meta de ejemplo: producir 1.000 piezas en un mes.</p></div>'+
     '<button class="secondary" type="button" id="reset-model">Restablecer</button></div>'+suggestion+
     '<div class="model-grid"><div class="model-inputs">'+inputs+'</div><div class="model-results" aria-live="polite"><div id="model-result">'+modelResult()+
-    '</div><p class="model-example" id="model-example">'+modelExample()+'</p></div></div>'+
+    '</div><p class="model-example" id="model-example">'+modelExample()+'</p><p class="prediction-caption">Predicción simulada con regresión logística.</p></div></div>'+
     fold('Ver efecto por variable','<p class="muted">Regresión logística con coeficientes de ejemplo. p.p. significa puntos porcentuales.</p><div id="model-effects">'+modelEffects()+'</div>')+'</section>';
 }
 function refreshModel() {
@@ -436,11 +456,12 @@ app.addEventListener('click',event=>{
     if (voiceFilter!=='todos') document.querySelector('#form-program').value = voiceFilter;
     dialog.showModal();
   }
-  if (event.target.id==='reset-model'||event.target.id==='apply-scenario') {
+  const prediction = event.target.dataset.prediction;
+  if (event.target.id==='reset-model'||prediction) {
     financeValues = financeVariables.map(variable=>variable.base);
     lastFinanceVariable = null;
-    if (event.target.id==='apply-scenario') {
-      const {index,value} = scenarios[scenarioTopic];
+    if (prediction) {
+      const {index,value} = prediction==='cost'?{index:3,value:15}:scenarios[scenarioTopic??0];
       financeValues[index] = value;
       lastFinanceVariable = index;
     }
