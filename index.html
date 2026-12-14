@@ -23,6 +23,7 @@
 .org{line-height:1.25;font-size:13px}.org small{display:block;color:var(--muted);font-weight:400}
 .search{display:flex;align-items:center;gap:8px;width:min(35%,350px);min-width:160px;padding:4px 10px;background:#f7f5f7;border:1px solid #e7e1e7;border-radius:99px}
 .search .icon{width:16px;height:16px}.search input{background:transparent;border:0;min-width:0;width:100%;font-size:12px;padding:3px}
+.search button{display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--wine)}
 .search input:focus-visible{outline-offset:2px}
 .title{margin:17px 0 13px}.title h1{font-size:clamp(24px,2.45vw,37px);letter-spacing:-.045em}
 .title p{font-size:14px;margin-top:3px}.title-copy{display:flex;align-items:center;gap:12px}.title-symbol{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:10px;color:var(--wine);background:#eddce9}.title-symbol .icon{width:29px;height:29px}
@@ -50,7 +51,7 @@
 </aside>
 <div class="workspace">
 <header class="top">
-<form class="search" id="module-search" role="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" list="module-options" aria-label="Buscar en Akola Weave" placeholder="Buscar en AKOLA WEAVE…" required><datalist id="module-options"></datalist></form>
+<form class="search" id="module-search" role="search"><button type="submit" aria-label="Buscar módulo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button><input id="search" autocomplete="off" aria-label="Buscar en Akola Weave" placeholder="Buscar en AKOLA WEAVE…" required></form>
 <div class="top-right"><span class="top-note">Beta · Datos simulados</span><div class="org"><span class="avatar" aria-hidden="true">AU</span><div>Akola Uganda<small>Panel de demostración</small></div></div></div>
 </header>
 <main id="app"></main>
@@ -318,12 +319,13 @@ app.addEventListener('input',event=>{
   document.querySelector('#finance-table').innerHTML = financeTable();
   document.querySelector('#budget-share').innerHTML = donut([['Capacitación',94500+adjustment],['Producción artesanal',73500],['Fortalecimiento organizacional',42000]],money(210000+adjustment),'presupuesto total');
 });
-document.querySelector('#module-options').innerHTML = modules.map(([,label])=>'<option value="'+label+'"></option>').join('');
 document.querySelector('#module-search').addEventListener('submit',event=>{
   event.preventDefault();
   const input = document.querySelector('#search');
   const query = input.value.trim().toLocaleLowerCase('es');
-  const match = query && modules.find(([id,label])=>id.includes(query)||label.toLocaleLowerCase('es').includes(query));
+  const aliases = {voices:'voces respuestas encuestas',analitica:'analítica indicadores',integracion:'integración exportar'};
+  const match = query && modules.find(([id,label])=>
+    id.includes(query)||label.toLocaleLowerCase('es').includes(query)||aliases[id]?.includes(query));
   if (!match) {
     notify('Prueba con Voces, Programas, Business Intelligence o Finanzas.');
     return;
