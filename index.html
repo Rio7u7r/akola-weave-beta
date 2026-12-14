@@ -35,6 +35,23 @@
 .module b{font-size:14px}.module small{font-size:12px;line-height:1.35}.module .arrow{font-size:18px}
 .side-foot a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:3px 0}.side-foot .icon{width:16px;height:16px}
 [data-section]{scroll-margin-top:12px}
+.model-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:15px;margin:12px 0}
+.model-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.model-input,.model-results{padding:12px;border-radius:9px;background:var(--rose)}
+.model-input:nth-child(even),.model-results{background:var(--cream)}
+.model-input label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:650}
+.model-input output{white-space:nowrap;color:var(--wine)}
+.model-input .range{display:block;margin:9px 0 2px}
+.model-results strong{display:block;color:var(--wine);font-size:30px;line-height:1.3}
+.model-results .track{position:relative;margin:10px 0 7px;background:#e9dce4}
+.model-results .track::after{content:"";position:absolute;left:60%;top:0;bottom:0;width:2px;background:#432033;box-shadow:0 0 0 1px #fff}
+.model-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.model-heading h2{margin:0}
+#finance-model{margin-bottom:13px}
+#finance-model details{margin-top:10px;color:var(--muted);font-size:13px}
+#finance-model summary{cursor:pointer;font-weight:650;color:var(--wine)}
+@media(max-width:850px){.model-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.model-inputs{grid-template-columns:1fr}}
 .tabs a,.tabs a[aria-current]{display:block;border-radius:0;background:transparent}
 .tabs a:hover{background:var(--rose)}
 @media(max-width:1120px){.shell{grid-template-columns:170px minmax(0,1fr)}.workspace{padding-inline:17px}.stat{padding:9px}.title h1{font-size:clamp(24px,3vw,34px)}}
@@ -228,26 +245,107 @@ function analytics() {
 }
 const budgetItems = [['Capacitación',94500,68700],['Producción artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
 const executed = budgetItems.reduce((sum,row)=>sum+row[2],0);
+const financeVariables = [
+  {label:'Presupuesto de capacitación',base:94500,min:74500,max:124500,step:1000,unit:5000,effect:.16,currency:true},
+  {label:'Presupuesto de producción',base:73500,min:53500,max:103500,step:1000,unit:5000,effect:.13,currency:true},
+  {label:'Participación en el programa',base:70,min:40,max:100,step:1,unit:10,effect:.28},
+  {label:'Sobrecosto de insumos',base:10,min:0,max:35,step:1,unit:5,effect:-.22}
+];
+const baseProbability = .60;
+const baseLogit = Math.log(baseProbability/(1-baseProbability));
+const decimal = new Intl.NumberFormat('es-BO',{minimumFractionDigits:1,maximumFractionDigits:1});
+const slopeFormat = new Intl.NumberFormat('es-BO',{signDisplay:'always',minimumFractionDigits:2,maximumFractionDigits:2});
+let financeValues = financeVariables.map(variable=>variable.base);
+const modelValue = (variable,value) => variable.currency?money(value):value+'%';
+function probability(values) {
+  const logit = financeVariables.reduce((sum,variable,i)=>
+    sum+variable.effect*(values[i]-variable.base)/variable.unit,baseLogit);
+  return 1/(1+Math.exp(-logit));
+}
+function probabilityChange(change) {
+  const rounded = Math.round(change*1000)/10;
+  if (rounded===0) return '0,0 p.p.';
+  return (rounded>0?'+':'−')+decimal.format(Math.abs(rounded))+' p.p.';
+}
+function modelResult() {
+  const current = probability(financeValues);
+  return '<span>Probabilidad estimada de cumplir la meta</span><strong>'+decimal.format(current*100)+'%</strong>'+
+    '<div class="track" aria-hidden="true"><span style="width:'+current*100+'%"></span></div>'+
+    '<span>Base: 60,0% · Cambio: <b>'+probabilityChange(current-baseProbability)+'</b></span>';
+}
+function modelEffects() {
+  const current = probability(financeValues);
+  const rows = financeVariables.map((variable,i)=>{
+    const higher = Math.min(variable.max,financeValues[i]+variable.unit);
+    const lower = Math.max(variable.min,financeValues[i]-variable.unit);
+    const effectAt = value => {
+      if (value===financeValues[i]) return 'En el límite';
+      const scenario = [...financeValues];
+      scenario[i] = value;
+      const distance = Math.abs(value-financeValues[i]);
+      const amount = variable.currency?money(distance):distance+' p.p.';
+      return probabilityChange(probability(scenario)-current)+' <small>('+amount+')</small>';
+    };
+    return [variable.label,effectAt(lower),effectAt(higher),slopeFormat.format(variable.effect)];
+  });
+  return table(['Variable','Si baja','Si sube','Coeficiente β'],rows);
+}
+function financeModel() {
+  const inputs = financeVariables.map((variable,i)=>
+    '<div class="model-input"><label for="model-'+i+'"><span>'+variable.label+'</span><output id="model-value-'+i+'">'+
+    modelValue(variable,financeValues[i])+'</output></label><input class="range" type="range" id="model-'+i+'" data-model="'+i+'" min="'+variable.min+
+    '" max="'+variable.max+'" step="'+variable.step+'" value="'+financeValues[i]+'"></div>').join('');
+  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>Simulador de regresión logística</h2>'+
+    '<button class="secondary" type="button" id="reset-model">Restablecer</button></div>'+
+    '<p class="muted">Estima la probabilidad de cumplir la meta de producción del programa. Mueve los cuatro controles para comparar escenarios simulados.</p>'+
+    '<div class="model-grid"><div class="model-inputs">'+inputs+'</div><div class="model-results" id="model-result" aria-live="polite">'+modelResult()+'</div></div>'+
+    '<h3>¿Cuánto cambia si mueves una sola variable?</h3><p class="muted">Cada columna mantiene las otras tres variables en sus valores actuales. Los cambios de probabilidad se expresan en puntos porcentuales.</p>'+
+    '<div id="model-effects">'+modelEffects()+'</div><details><summary>Cómo funciona el cálculo</summary>'+
+    '<p>La fórmula logística convierte la suma de los cuatro efectos en una probabilidad de 0% a 100%. Los coeficientes β son ilustrativos y aplican por Bs 5.000 en cada presupuesto, 10 puntos en participación y 5 puntos en sobrecosto. Cada coeficiente actúa sobre el logaritmo de las chances, por eso el cambio de probabilidad depende del escenario actual.</p></details></section>';
+}
+function refreshModel() {
+  financeValues.forEach((value,i)=>{
+    document.getElementById('model-'+i).value = value;
+    document.getElementById('model-value-'+i).textContent = modelValue(financeVariables[i],value);
+  });
+  document.getElementById('model-result').innerHTML = modelResult();
+  document.getElementById('model-effects').innerHTML = modelEffects();
+}
+function refreshBudget() {
+  adjustment = financeValues[0]-financeVariables[0].base;
+  document.getElementById('budget').value = adjustment;
+  document.getElementById('adjustment').textContent = money(adjustment);
+  document.getElementById('finance-totals').innerHTML = financeTotals();
+  document.getElementById('finance-table').innerHTML = financeTable();
+  document.getElementById('budget-share').innerHTML = budgetShare();
+}
+function budgetShare() {
+  const distribution = budgetItems.map(([name,base],i)=>[name,i<2?financeValues[i]:base]);
+  return donut(distribution,money(scenarioBudget()),'presupuesto total');
+}
+function scenarioBudget() {
+  return financeValues[0]+financeValues[1]+budgetItems[2][1];
+}
 function financeTotals() {
-  const total = 210000+adjustment;
+  const total = scenarioBudget();
   return stats([['coins',money(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecución presupuestaria'],['cap','3','Programas activos'],['work',money(total-executed),'Recursos disponibles']]);
 }
 function financeTable() {
   return table(['Programa','Presupuesto','Ejecutado','Ejecución'],budgetItems.map(([name,base,spent],i)=>{
-    const budget = base+(i===0?adjustment:0);
+    const budget = i<2?financeValues[i]:base;
     return [name,money(budget),money(spent),pct(spent,budget)+'%'];
   }));
 }
 function finance() {
   const actions = ['Ajustar recursos de capacitación','Planificar la siguiente fase de producción','Evaluar nuevas necesidades de recursos'];
-  const total = 210000+adjustment;
   return title('Financial &amp; Strategic Planning','Planificación de recursos y seguimiento financiero de los programas.','','coins','Planificación Financiera')+
-    sections([['Resumen','finance-totals'],['Presupuesto','finance-distribution'],['Costos por programa','finance-costs'],['Planificación','finance-plan']])+
+    sections([['Resumen','finance-totals'],['Presupuesto','finance-distribution'],['Costos por programa','finance-costs'],['Planificación','finance-plan'],['Regresión logística','finance-model']])+
     '<div tabindex="-1" data-section id="finance-totals">'+financeTotals()+'</div>'+
-    pair(panel('Ejecución presupuestaria mensual',chart([{name:'Presupuestado',color:seriesColors[1],values:[28,32,34,35,39,42]}],50,months,'k',{name:'Ejecutado',color:seriesColors[0],values:[18,21,25,23,30,34.5]})),
-    panel('Distribución del presupuesto por programa','<div id="budget-share">'+donut([['Capacitación',94500+adjustment],['Producción artesanal',73500],['Fortalecimiento organizacional',42000]],money(total),'presupuesto total')+'</div>','finance-distribution'))+
+    pair(panel('Ejecución presupuestaria mensual',chart([{name:'Presupuesto base',color:seriesColors[1],values:[28,32,34,35,39,42]}],50,months,'k',{name:'Ejecutado',color:seriesColors[0],values:[18,21,25,23,30,34.5]})),
+    panel('Distribución del presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>','finance-distribution'))+
     pair(panel('Programas y presupuesto','<div id="finance-table">'+financeTable()+'</div>','finance-costs'),panel('Próximas acciones estratégicas',actions.map((action,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(checkmarks[i]?'checked':'')+'> '+action+'</label>').join('')))+
-    panel('Escenario de capacitación','<label class="field" for="budget">Ajuste del presupuesto de capacitación <output id="adjustment">'+money(adjustment)+'</output></label><input class="range" type="range" id="budget" min="-20000" max="30000" step="1000" value="'+adjustment+'"><p class="muted">El ajuste actualiza el presupuesto, los recursos disponibles y la ejecución porcentual del escenario.</p>','finance-plan');
+    financeModel()+
+    panel('Escenario de capacitación','<label class="field" for="budget">Ajuste del presupuesto de capacitación <output id="adjustment">'+money(adjustment)+'</output></label><input class="range" type="range" id="budget" min="-20000" max="30000" step="1000" value="'+adjustment+'"><p class="muted">El ajuste se sincroniza con el presupuesto de capacitación del simulador.</p>','finance-plan');
 }
 function integration() {
   return title('Digital Solutions &amp; Integration','Consulta el flujo de información y exporta las respuestas de la demostración.','','link','Integración y Gestión')+
@@ -296,6 +394,11 @@ app.addEventListener('click',event=>{
     document.getElementById(sectionLink.dataset.sectionLink).focus();
   }
   if (event.target.id==='add-response') dialog.showModal();
+  if (event.target.id==='reset-model') {
+    financeValues = financeVariables.map(variable=>variable.base);
+    refreshBudget();
+    refreshModel();
+  }
   if (event.target.id==='export') downloadResponses();
 });
 app.addEventListener('change',event=>{
@@ -312,12 +415,16 @@ app.addEventListener('change',event=>{
   document.getElementById(input.id).focus({preventScroll:true});
 });
 app.addEventListener('input',event=>{
-  if (event.target.id!=='budget') return;
-  adjustment = Number(event.target.value);
-  document.querySelector('#adjustment').textContent = money(adjustment);
-  document.querySelector('#finance-totals').innerHTML = financeTotals();
-  document.querySelector('#finance-table').innerHTML = financeTable();
-  document.querySelector('#budget-share').innerHTML = donut([['Capacitación',94500+adjustment],['Producción artesanal',73500],['Fortalecimiento organizacional',42000]],money(210000+adjustment),'presupuesto total');
+  const input = event.target;
+  if (input.id==='budget') {
+    financeValues[0] = financeVariables[0].base+Number(input.value);
+    refreshBudget();
+  } else if (input.dataset.model!==undefined) {
+    const index = Number(input.dataset.model);
+    financeValues[index] = Number(input.value);
+    if (financeVariables[index].currency) refreshBudget();
+  } else return;
+  refreshModel();
 });
 document.querySelector('#module-search').addEventListener('submit',event=>{
   event.preventDefault();
