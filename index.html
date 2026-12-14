@@ -50,6 +50,17 @@
 #finance-model{margin-bottom:13px}
 #finance-model details{margin-top:10px;color:var(--muted);font-size:13px}
 #finance-model summary{cursor:pointer;font-weight:650;color:var(--wine)}
+.fold{margin:12px 0;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 14px}
+.fold>summary{cursor:pointer;padding:11px 0;font-weight:650;color:var(--wine)}
+.fold>div{padding-bottom:12px}.fold .panel{background:#fff}
+.simple-list{list-style:none;margin:0;padding:0}.simple-list li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.simple-list li:last-child{border:0}
+.simple-list small{display:block;margin-top:3px;color:var(--muted)}
+.model-results{display:flex;flex-direction:column;justify-content:center;padding:20px}
+.model-results strong{font-size:clamp(34px,6vw,52px)}
+.model-input label{flex-wrap:wrap;row-gap:0}
+.model-example{margin-top:7px;font-size:13px;color:var(--wine)}
+.modules .module{min-height:84px}.module .arrow{display:none}
+@media(min-width:851px){.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 @media(max-width:850px){.model-grid{grid-template-columns:1fr}}
 @media(max-width:430px){.model-inputs{grid-template-columns:1fr}}
 .tabs a,.tabs a[aria-current]{display:block;border-radius:0;background:transparent}
@@ -77,7 +88,7 @@
 <dialog id="response-dialog" aria-labelledby="dialog-title">
 <form id="response-form" class="form">
 <h2 id="dialog-title">Registrar respuesta</h2>
-<p class="muted">Para la demostración, usa una observación ficticia y evita incluir nombres o datos personales.</p>
+<p class="muted">Usa una respuesta ficticia.</p>
 <label class="field">Programa<select name="program" id="form-program"></select></label>
 <label class="field">Necesidad principal<select name="topic" id="form-topic"></select></label>
 <label class="field">Comentario<textarea name="note" rows="3" maxlength="180" required placeholder="Ej. Sería útil organizar más talleres prácticos."></textarea></label>
@@ -125,9 +136,7 @@ try {
 } catch {}
 let stage = 'todos';
 let windowSize = 6;
-let adjustment = 0;
 let voiceFilter = 'todos';
-let checkmarks = [true,false,false];
 const app = document.querySelector('#app');
 const nav = document.querySelector('#nav');
 const dialog = document.querySelector('#response-dialog');
@@ -141,13 +150,11 @@ const options = values => values.map((value,i)=>'<option value="'+i+'">'+value+'
 document.querySelector('#form-program').innerHTML = options(programs);
 document.querySelector('#form-topic').innerHTML = options(topics);
 function title(name,description,action='',symbol='',crumb='') {
-  const breadcrumb = crumb?'<div class="breadcrumb"><a href="#inicio">AKOLA WEAVE</a><span aria-hidden="true">→</span><b>'+crumb+'</b></div>':'';
-  return breadcrumb+'<div class="title"><div class="title-copy">'+(symbol?'<span class="title-symbol">'+icon(symbol)+'</span>':'')+
+  return '<div class="title"><div class="title-copy">'+(symbol?'<span class="title-symbol">'+icon(symbol)+'</span>':'')+
     '<div><h1 tabindex="-1" class="'+(crumb?'':'home')+'">'+name+'</h1><p>'+description+'</p></div></div>'+action+'</div>';
 }
-function sections(items) {
-  return '<nav class="tabs" aria-label="Secciones del módulo">'+items.map(([label,id],i)=>
-    '<a href="#'+id+'" data-section-link="'+id+'" '+(i===0?'aria-current="true"':'')+'>'+label+'</a>').join('')+'</nav>';
+function fold(label,content,open=false) {
+  return '<details class="fold" '+(open?'open':'')+'><summary>'+label+'</summary><div>'+content+'</div></details>';
 }
 function stats(items) {
   return '<div class="stats">'+items.map(([symbol,value,label])=>'<div class="stat"><span class="glyph">'+icon(symbol)+'</span><div><strong>'+value+'</strong><small>'+label+'</small></div></div>').join('')+'</div>';
@@ -201,15 +208,15 @@ const programData = [
 const openVoices = '<a class="primary" href="#voices">Explorar Akola Voices →</a>';
 const programShare = [['Joyería y diseño',430],['Artesanía textil',358],['Emprendimiento',236]];
 function home() {
-  return title('AKOLA <span>WEAVE</span>','Información, análisis y planificación para potenciar el impacto de Akola en la vida de las mujeres.',openVoices)+
-    stats([['people','1,248','Mujeres participantes'],['cap','42','Programas activos'],['work','68%','Inserción laboral'],['coins','+32%','Autonomía económica']])+
-    pair(panel('Evolución del impacto de los programas',chart([
+  return title('AKOLA <span>WEAVE</span>','Participación, empleo y presupuesto en un solo lugar.',openVoices)+
+    stats([['people','1,248','Mujeres participantes'],['cap','42','Programas activos'],['work','68%','Inserción laboral']])+
+    '<div class="section-head"><h2>Explora los módulos</h2></div><div class="modules">'+modules.slice(1).map(([id,label,symbol,description])=>
+    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b></a>').join('')+'</div>'+
+    fold('Ver gráficos de impacto',pair(panel('Evolución del impacto',chart([
       {name:'Capacitación',color:seriesColors[0],values:[45,54,62,70,78,87]},
       {name:'Empleo',color:seriesColors[1],values:[30,36,44,52,59,68]},
       {name:'Autonomía económica',color:seriesColors[2],values:[12,16,22,26,30,32]}
-    ],100,months,'%')),panel('Participación por programa',donut([['Joyería y diseño',474],['Artesanía textil',324],['Emprendimiento',262],['Otros',188]],'1,248','mujeres')))+
-    '<div class="section-head"><h2>Módulos de AKOLA WEAVE</h2><a href="#voices">Akola Voices · '+allResponses().length+' respuestas →</a></div><div class="modules">'+modules.slice(1).map(([id,label,symbol,description])=>
-    '<a class="panel module" href="#'+id+'">'+icon(symbol)+'<b>'+label+'</b><small>'+description+'</small><span class="arrow" aria-hidden="true">→</span></a>').join('')+'</div>';
+    ],100,months,'%')),panel('Participación por programa',donut([['Joyería y diseño',474],['Artesanía textil',324],['Emprendimiento',262],['Otros',188]],'1,248','mujeres'))));
 }
 function voices() {
   const all = allResponses();
@@ -217,31 +224,26 @@ function voices() {
   const satisfaction = [['Muy satisfecha',56],['Satisfecha',31],['Neutral',8],['Insatisfecha',3],['Muy insatisfecha',2]];
   const recent = filtered.map(row=>[escapeHtml(row.date),'Participante '+String(all.length-all.indexOf(row)).padStart(2,'0'),'<span class="pill">'+programs[row.program]+'</span>',topics[row.topic],escapeHtml(row.note)]);
   const selector = '<label class="controls">Programa <select id="voice-filter"><option value="todos">Todos</option>'+options(programs)+'</select></label>';
-  return title('AKOLA VOICES','La voz de las mujeres en el centro de las decisiones.','<button class="primary" id="add-response">＋ Registrar respuesta</button>','people','AKOLA VOICES')+
-    sections([['Resumen','voices-summary'],['Necesidades','voices-needs'],['Retroalimentación','voices-responses']])+
-    '<div tabindex="-1" data-section id="voices-summary">'+stats([['people','1,248','Mujeres registradas'],['cap','98%','Tasa de respuesta'],['bars','24','Encuestas activas'],['link',all.length,'Comentarios de muestra']])+'</div>'+
-    pair(panel('Principales necesidades identificadas',needBars(all),'voices-needs'),panel('Satisfacción con los programas',donut(satisfaction,'87%','satisfacción general')))+
-    panel('Últimas respuestas',selector+(recent.length?table(['Fecha','Participante','Programa','Tema','Respuesta'],recent):'<p class="muted">Este programa aún no tiene respuestas.</p>'),'voices-responses');
+  const latest = '<ul class="simple-list">'+all.slice(0,3).map(row=>'<li>'+escapeHtml(row.note)+'<small>'+programs[row.program]+' · '+topics[row.topic]+'</small></li>').join('')+'</ul>';
+  return title('Akola Voices','Escucha a las participantes.','<button class="primary" id="add-response">＋ Registrar respuesta</button>','people','AKOLA VOICES')+
+    pair(panel('Últimas respuestas',latest),panel('¿Qué necesitan más?',needBars(all)))+
+    fold('Ver todas las respuestas ('+all.length+')',selector+(recent.length?table(['Fecha','Participante','Programa','Tema','Respuesta'],recent):'<p class="muted">Este programa aún no tiene respuestas.</p>'),voiceFilter!=='todos')+
+    fold('Ver satisfacción',donut(satisfaction,'87%','satisfacción general'));
 }
 function impact() {
   const rows = programData.filter(row=>stage==='todos'||row[3]===stage);
-  return title('Program &amp; Impact Intelligence','Seguimiento de la participación, las capacitaciones y la producción artesanal.','','cap','Programas e Impacto')+
-    sections([['Resumen','program-summary'],['Participación','program-participation'],['Capacitaciones','program-list']])+
-    '<div tabindex="-1" data-section id="program-summary">'+stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones realizadas'],['bars','1,024','Participaciones en capacitación'],['work','796','Vinculadas a la producción']])+'</div>'+
-    pair(panel('Participación en capacitaciones',chart([{name:'Participaciones',color:seriesColors[0],values:participation}],250),'program-participation'),panel('Participación por área del programa',donut(programShare,'1,024','participaciones')))+
+  return title('Programas e impacto','Consulta las capacitaciones y su estado.','','cap','Programas e Impacto')+
     panel('Programas recientes','<label class="controls">Estado <select id="stage"><option value="todos">Todos</option><option>En curso</option><option>Finalizado</option></select></label>'+
-    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status])=>[name,period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])),'program-list');
+    table(['Programa','Periodo','Participantes','Estado'],rows.map(([name,period,n,status])=>[name,period,n,'<span class="pill '+(status==='Finalizado'?'done':'')+'">'+status+'</span>'])),'program-list')+
+    fold('Ver participación por área',donut(programShare,'1,024','participaciones'));
 }
 function analytics() {
   const labels = months.slice(-windowSize);
   const values = participation.slice(-windowSize);
-  return title('Business Intelligence &amp; Analytics','Análisis de la participación, la capacitación y la producción artesanal.','<label class="controls">Período <select id="period"><option value="6">Ene – Jun 2026</option><option value="3">Abr – Jun 2026</option></select></label>','bars','Business Intelligence')+
-    sections([['Impacto general','analytics-summary'],['Tendencias','analytics-trend'],['Indicadores','analytics-metrics']])+
-    '<div tabindex="-1" data-section id="analytics-summary">'+stats([['people','1,248','Mujeres participantes'],['cap','42','Capacitaciones del semestre'],['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del período'],['work','796','Vinculadas a producción']])+'</div>'+
-    pair(panel('Participación mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels),'analytics-trend'),panel('Participación por área',donut(programShare,'1,024','semestre completo')))+
-    pair(panel('Evolución de la vinculación a producción',chart([],1000,labels,'',{name:'Mujeres vinculadas, acumulado',color:seriesColors[2],values:[480,565,610,685,730,796].slice(-windowSize)})),
-    panel('Indicadores de impacto',table(['Indicador','Resultado','Variación'],[['Participación en capacitaciones','82%','↑ 6 p.p.'],['Vinculación a producción artesanal','64%','↑ 8 p.p.'],['Continuidad en los programas','71%','↑ 5 p.p.'],['Respuestas en Akola Voices',allResponses().length,'+'+entries.length]]),'analytics-metrics'))+
-    panel('Necesidades recogidas en Akola Voices',needBars(allResponses()));
+  return title('Indicadores','Compara la participación por período.','<label class="controls">Período <select id="period"><option value="6">Ene – Jun 2026</option><option value="3">Abr – Jun 2026</option></select></label>','bars','Business Intelligence')+
+    stats([['bars',num(values.reduce((a,b)=>a+b,0)),'Participaciones del período'],['link',allResponses().length,'Respuestas de Akola Voices']])+
+    panel('Participación mensual',chart([{name:'Participaciones',color:seriesColors[0],values}],250,labels),'analytics-trend')+
+    fold('Ver otros indicadores',table(['Indicador','Resultado'],[['Participación en capacitaciones','82%'],['Vinculación a producción artesanal','64%'],['Continuidad en los programas','71%']]));
 }
 const budgetItems = [['Capacitación',94500,68700],['Producción artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
 const executed = budgetItems.reduce((sum,row)=>sum+row[2],0);
@@ -256,6 +258,7 @@ const baseLogit = Math.log(baseProbability/(1-baseProbability));
 const decimal = new Intl.NumberFormat('es-BO',{minimumFractionDigits:1,maximumFractionDigits:1});
 const slopeFormat = new Intl.NumberFormat('es-BO',{signDisplay:'always',minimumFractionDigits:2,maximumFractionDigits:2});
 let financeValues = financeVariables.map(variable=>variable.base);
+let lastFinanceVariable = null;
 const modelValue = (variable,value) => variable.currency?money(value):value+'%';
 function probability(values) {
   const logit = financeVariables.reduce((sum,variable,i)=>
@@ -269,9 +272,17 @@ function probabilityChange(change) {
 }
 function modelResult() {
   const current = probability(financeValues);
-  return '<span>Probabilidad estimada de cumplir la meta</span><strong>'+decimal.format(current*100)+'%</strong>'+
+  return '<span>Probabilidad de cumplir la meta de producción</span><strong>'+decimal.format(current*100)+'%</strong>'+
     '<div class="track" aria-hidden="true"><span style="width:'+current*100+'%"></span></div>'+
     '<span>Base: 60,0% · Cambio: <b>'+probabilityChange(current-baseProbability)+'</b></span>';
+}
+function modelExample() {
+  if (lastFinanceVariable===null) return 'Mueve un control para ver su efecto.';
+  const variable = financeVariables[lastFinanceVariable];
+  const baseline = [...financeValues];
+  baseline[lastFinanceVariable] = variable.base;
+  return variable.label+': '+modelValue(variable,variable.base)+' → '+modelValue(variable,financeValues[lastFinanceVariable])+
+    ' · <b>'+probabilityChange(probability(financeValues)-probability(baseline))+'</b>';
 }
 function modelEffects() {
   const current = probability(financeValues);
@@ -295,13 +306,11 @@ function financeModel() {
     '<div class="model-input"><label for="model-'+i+'"><span>'+variable.label+'</span><output id="model-value-'+i+'">'+
     modelValue(variable,financeValues[i])+'</output></label><input class="range" type="range" id="model-'+i+'" data-model="'+i+'" min="'+variable.min+
     '" max="'+variable.max+'" step="'+variable.step+'" value="'+financeValues[i]+'"></div>').join('');
-  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>Simulador de regresión logística</h2>'+
+  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>Simula un cambio</h2>'+
     '<button class="secondary" type="button" id="reset-model">Restablecer</button></div>'+
-    '<p class="muted">Estima la probabilidad de cumplir la meta de producción del programa. Mueve los cuatro controles para comparar escenarios simulados.</p>'+
-    '<div class="model-grid"><div class="model-inputs">'+inputs+'</div><div class="model-results" id="model-result" aria-live="polite">'+modelResult()+'</div></div>'+
-    '<h3>¿Cuánto cambia si mueves una sola variable?</h3><p class="muted">Cada columna mantiene las otras tres variables en sus valores actuales. Los cambios de probabilidad se expresan en puntos porcentuales.</p>'+
-    '<div id="model-effects">'+modelEffects()+'</div><details><summary>Cómo funciona el cálculo</summary>'+
-    '<p>La fórmula logística convierte la suma de los cuatro efectos en una probabilidad de 0% a 100%. Los coeficientes β son ilustrativos y aplican por Bs 5.000 en cada presupuesto, 10 puntos en participación y 5 puntos en sobrecosto. Cada coeficiente actúa sobre el logaritmo de las chances, por eso el cambio de probabilidad depende del escenario actual.</p></details></section>';
+    '<div class="model-grid"><div class="model-inputs">'+inputs+'</div><div class="model-results" aria-live="polite"><div id="model-result">'+modelResult()+
+    '</div><p class="model-example" id="model-example">'+modelExample()+'</p></div></div>'+
+    fold('Ver efecto por variable','<p class="muted">Regresión logística con coeficientes de ejemplo. p.p. significa puntos porcentuales.</p><div id="model-effects">'+modelEffects()+'</div>')+'</section>';
 }
 function refreshModel() {
   financeValues.forEach((value,i)=>{
@@ -309,12 +318,10 @@ function refreshModel() {
     document.getElementById('model-value-'+i).textContent = modelValue(financeVariables[i],value);
   });
   document.getElementById('model-result').innerHTML = modelResult();
+  document.getElementById('model-example').innerHTML = modelExample();
   document.getElementById('model-effects').innerHTML = modelEffects();
 }
 function refreshBudget() {
-  adjustment = financeValues[0]-financeVariables[0].base;
-  document.getElementById('budget').value = adjustment;
-  document.getElementById('adjustment').textContent = money(adjustment);
   document.getElementById('finance-totals').innerHTML = financeTotals();
   document.getElementById('finance-table').innerHTML = financeTable();
   document.getElementById('budget-share').innerHTML = budgetShare();
@@ -328,7 +335,7 @@ function scenarioBudget() {
 }
 function financeTotals() {
   const total = scenarioBudget();
-  return stats([['coins',money(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecución presupuestaria'],['cap','3','Programas activos'],['work',money(total-executed),'Recursos disponibles']]);
+  return stats([['coins',money(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecutado'],['work',money(total-executed),'Disponible']]);
 }
 function financeTable() {
   return table(['Programa','Presupuesto','Ejecutado','Ejecución'],budgetItems.map(([name,base,spent],i)=>{
@@ -337,19 +344,13 @@ function financeTable() {
   }));
 }
 function finance() {
-  const actions = ['Ajustar recursos de capacitación','Planificar la siguiente fase de producción','Evaluar nuevas necesidades de recursos'];
-  return title('Financial &amp; Strategic Planning','Planificación de recursos y seguimiento financiero de los programas.','','coins','Planificación Financiera')+
-    sections([['Resumen','finance-totals'],['Presupuesto','finance-distribution'],['Costos por programa','finance-costs'],['Planificación','finance-plan'],['Regresión logística','finance-model']])+
-    '<div tabindex="-1" data-section id="finance-totals">'+financeTotals()+'</div>'+
-    pair(panel('Ejecución presupuestaria mensual',chart([{name:'Presupuesto base',color:seriesColors[1],values:[28,32,34,35,39,42]}],50,months,'k',{name:'Ejecutado',color:seriesColors[0],values:[18,21,25,23,30,34.5]})),
-    panel('Distribución del presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>','finance-distribution'))+
-    pair(panel('Programas y presupuesto','<div id="finance-table">'+financeTable()+'</div>','finance-costs'),panel('Próximas acciones estratégicas',actions.map((action,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(checkmarks[i]?'checked':'')+'> '+action+'</label>').join('')))+
-    financeModel()+
-    panel('Escenario de capacitación','<label class="field" for="budget">Ajuste del presupuesto de capacitación <output id="adjustment">'+money(adjustment)+'</output></label><input class="range" type="range" id="budget" min="-20000" max="30000" step="1000" value="'+adjustment+'"><p class="muted">El ajuste se sincroniza con el presupuesto de capacitación del simulador.</p>','finance-plan');
+  return title('Planificación financiera','Prueba cómo cambia el resultado al mover los controles.','','coins','Planificación Financiera')+
+    financeModel()+fold('Ver presupuesto y ejecución','<div id="finance-totals">'+financeTotals()+'</div>'+
+    pair(panel('Presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>'),panel('Ejecución por programa','<div id="finance-table">'+financeTable()+'</div>')));
 }
 function integration() {
-  return title('Digital Solutions &amp; Integration','Consulta el flujo de información y exporta las respuestas de la demostración.','','link','Integración y Gestión')+
-    panel('Flujo de información','<div class="flow"><span>Akola Voices</span> → <span>Programas</span> → <span>Indicadores</span> → <span>Planificación</span></div><p class="muted">Las respuestas de práctica se guardan en este navegador. El archivo CSV reúne las respuestas iniciales y las que agregues.</p><div class="actions"><button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button></div>');
+  return title('Exportar datos','Descarga las respuestas de Akola Voices.','<button id="export" class="primary">Exportar '+allResponses().length+' respuestas CSV</button>','link','Integración y Gestión')+
+    fold('Ver el recorrido de la demo','<div class="flow"><span>Akola Voices</span> → <span>Indicadores</span> → <span>Planificación</span></div>');
 }
 const views = {inicio:home,voices,programas:impact,analitica:analytics,finanzas:finance,integracion:integration};
 function render(focus=false) {
@@ -361,7 +362,10 @@ function render(focus=false) {
     const element = document.getElementById(id);
     if (element) element.value = value;
   }
-  if (focus) app.querySelector('h1').focus({preventScroll:true});
+  if (focus) {
+    window.scrollTo(0,0);
+    app.querySelector('h1').focus({preventScroll:true});
+  }
 }
 function notify(message) {
   const toast = document.querySelector('#toast');
@@ -386,16 +390,10 @@ function downloadResponses() {
 }
 window.addEventListener('hashchange',()=>render(true));
 app.addEventListener('click',event=>{
-  const sectionLink = event.target.closest('[data-section-link]');
-  if (sectionLink) {
-    event.preventDefault();
-    app.querySelector('.tabs [aria-current]').removeAttribute('aria-current');
-    sectionLink.setAttribute('aria-current','true');
-    document.getElementById(sectionLink.dataset.sectionLink).focus();
-  }
   if (event.target.id==='add-response') dialog.showModal();
   if (event.target.id==='reset-model') {
     financeValues = financeVariables.map(variable=>variable.base);
+    lastFinanceVariable = null;
     refreshBudget();
     refreshModel();
   }
@@ -403,27 +401,22 @@ app.addEventListener('click',event=>{
 });
 app.addEventListener('change',event=>{
   const input = event.target;
-  if (input.dataset.check!==undefined) {
-    checkmarks[Number(input.dataset.check)] = input.checked;
-    return;
-  }
   if (input.id==='stage') stage = input.value;
   else if (input.id==='period') windowSize = Number(input.value);
   else if (input.id==='voice-filter') voiceFilter = input.value;
   else return;
   render();
-  document.getElementById(input.id).focus({preventScroll:true});
+  const replacement = document.getElementById(input.id);
+  if (input.id==='voice-filter') replacement.closest('details').open = true;
+  replacement.focus({preventScroll:true});
 });
 app.addEventListener('input',event=>{
   const input = event.target;
-  if (input.id==='budget') {
-    financeValues[0] = financeVariables[0].base+Number(input.value);
-    refreshBudget();
-  } else if (input.dataset.model!==undefined) {
-    const index = Number(input.dataset.model);
-    financeValues[index] = Number(input.value);
-    if (financeVariables[index].currency) refreshBudget();
-  } else return;
+  if (input.dataset.model===undefined) return;
+  const index = Number(input.dataset.model);
+  financeValues[index] = Number(input.value);
+  lastFinanceVariable = index;
+  if (financeVariables[index].currency) refreshBudget();
   refreshModel();
 });
 document.querySelector('#module-search').addEventListener('submit',event=>{
