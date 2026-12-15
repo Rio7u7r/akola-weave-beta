@@ -62,6 +62,33 @@
 .model-budget>summary{padding:8px 0}
 @media(max-width:850px){.model-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.model-meter-fill{transition:none}}
+.budget-overview{padding:clamp(14px,2.3vw,26px);margin:13px 0}
+.budget-overview h2{margin:0;color:var(--wine);font-size:clamp(19px,2.4vw,25px)}
+.budget-overview p{margin:4px 0 0;color:var(--muted)}
+.budget-overview .budget-summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:14px 0}
+.budget-summary>dl{margin:0;min-width:0;border-radius:12px;padding:clamp(10px,2vw,20px);background:#f8f1f5}
+.budget-summary>dl:nth-of-type(2){background:#f9f3e8}
+.budget-summary .budget-left{background:#eaf3ed;color:#244f3b}
+.budget-summary dt,.budget-program dt{font-size:13px;font-weight:650}
+.budget-summary dd{margin:2px 0 0;font-size:clamp(20px,3.4vw,36px);font-weight:750;letter-spacing:-.04em}
+.budget-summary .budget-sign{font-size:22px;color:var(--muted)}
+.budget-overview .fold{margin-bottom:0}
+.budget-programs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;padding:2px 0}
+.budget-program{border:1px solid var(--line);border-radius:10px;padding:12px}
+.budget-program h3{margin:0;font-size:15px}
+.budget-program .budget-assigned{font-size:13px}
+.budget-program .track{height:9px;margin:10px 0;background:#dcebe1}
+.budget-program .track span{background:var(--wine);transition:width .18s ease}
+.budget-program dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.budget-program dd{margin:2px 0 0;font-weight:700}
+.budget-program .budget-left{color:#244f3b;text-align:right}
+.budget-overview .budget-note{font-size:13px;margin-top:10px}
+@media(max-width:620px){
+  .budget-overview .budget-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .budget-summary .budget-sign{display:none}
+  .budget-summary .budget-left{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.budget-program .track span{transition:none}}
 .fold{margin:12px 0;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 14px}
 .fold>summary{cursor:pointer;padding:11px 0;font-weight:650;color:var(--wine)}
 .fold>div{padding-bottom:12px}.fold .panel{background:#fff}
@@ -336,31 +363,34 @@ function refreshModel() {
   document.getElementById('model-result').innerHTML = modelResult();
 }
 function refreshBudget() {
-  document.getElementById('finance-totals').innerHTML = financeTotals();
-  document.getElementById('finance-table').innerHTML = financeTable();
-  document.getElementById('budget-share').innerHTML = budgetShare();
+  document.getElementById('budget-summary').innerHTML = financeTotals();
+  document.getElementById('budget-programs').innerHTML = financePrograms();
 }
-function budgetShare() {
-  const distribution = budgetItems.map(([name,base],i)=>[name,i<2?financeValues[i]:base]);
-  return donut(distribution,num(scenarioBudget()),'presupuesto total');
-}
-function scenarioBudget() {
-  return financeValues[0]+financeValues[1]+budgetItems[2][1];
-}
+const budgetNumber = new Intl.NumberFormat('es-BO');
 function financeTotals() {
-  const total = scenarioBudget();
-  return stats([['coins',num(total),'Presupuesto total'],['bars',pct(executed,total)+'%','Porcentaje gastado'],['work',num(total-executed),'Dinero que queda']]);
+  const total = financeValues[0]+financeValues[1]+budgetItems[2][1];
+  return '<div class="budget-summary"><dl><dt>Dinero asignado</dt><dd>'+budgetNumber.format(total)+'</dd></dl>'+
+    '<span class="budget-sign" aria-hidden="true">−</span>'+
+    '<dl><dt>Ya se usó</dt><dd>'+budgetNumber.format(executed)+'</dd></dl>'+
+    '<span class="budget-sign" aria-hidden="true">=</span>'+
+    '<dl class="budget-left"><dt>Queda por usar</dt><dd>'+budgetNumber.format(total-executed)+'</dd></dl></div>';
 }
-function financeTable() {
-  return table(['Programa','Presupuesto','Dinero gastado','Porcentaje gastado'],budgetItems.map(([name,base,spent],i)=>{
-    const budget = i<2?financeValues[i]:base;
-    return [name,num(budget),num(spent),pct(spent,budget)+'%'];
-  }));
+function financePrograms() {
+  return budgetItems.map(([name,base,spent],i)=>{
+    const assigned = i<2?financeValues[i]:base;
+    return '<article class="budget-program"><h3>'+name+'</h3>'+
+      '<p class="budget-assigned">Dinero asignado: '+budgetNumber.format(assigned)+'</p>'+
+      '<div class="track" aria-hidden="true"><span style="width:'+(spent/assigned*100)+'%"></span></div>'+
+      '<dl><div><dt>Ya se usó</dt><dd>'+budgetNumber.format(spent)+'</dd></div>'+
+      '<div class="budget-left"><dt>Queda por usar</dt><dd>'+budgetNumber.format(assigned-spent)+'</dd></div></dl></article>';
+  }).join('');
 }
 function finance() {
   return title('Planificación financiera','Explora qué ayuda o dificulta que el equipo cumpla su plan de producción.','','coins','Planificación Financiera')+
-    financeModel()+fold('Ver cuánto hay y cuánto se gastó','<div id="finance-totals">'+financeTotals()+'</div>'+
-    pair(panel('Presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>'),panel('Gasto por programa','<div id="finance-table">'+financeTable()+'</div>')))+
+    financeModel()+'<section class="panel budget-overview" aria-labelledby="budget-title"><h2 id="budget-title">¿Cuánto dinero queda?</h2>'+
+    '<p>Consulta cuánto se asignó y cuánto se usó en este ejemplo.</p><div id="budget-summary">'+financeTotals()+'</div>'+
+    fold('Ver el dinero de cada programa','<div class="budget-programs" id="budget-programs">'+financePrograms()+'</div>')+
+    '<p class="budget-note">Si cambias el dinero asignado arriba, se actualiza lo que queda. El gasto registrado es el mismo.</p></section>'+
     nextStep('Puedes revisar las respuestas originales en Excel.','Ir a exportar','#integracion');
 }
 function integration() {
