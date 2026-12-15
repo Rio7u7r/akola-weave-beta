@@ -35,50 +35,45 @@
 .module b{font-size:14px}.module small{font-size:12px;line-height:1.35}.module .arrow{font-size:18px}
 .side-foot a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:3px 0}.side-foot .icon{width:16px;height:16px}
 [data-section]{scroll-margin-top:12px}
-.model-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:15px;margin:12px 0}
-.model-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.model-input,.model-results{padding:12px;border-radius:9px;background:var(--rose)}
-.model-input:nth-child(even),.model-results{background:var(--cream)}
-.model-input label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:650}
-.model-input output{white-space:nowrap;color:var(--wine)}
-.model-input .range{display:block;margin:9px 0 2px}
-.model-results strong{display:block;color:var(--wine);font-size:30px;line-height:1.3}
-.model-results .track{position:relative;margin:10px 0 7px;background:#e9dce4}
-.model-results .track::after{content:"";position:absolute;left:60%;top:0;bottom:0;width:2px;background:#432033;box-shadow:0 0 0 1px #fff}
-.model-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.model-heading h2{margin:0}
-#finance-model{margin-bottom:13px}
-#finance-model details{margin-top:10px;color:var(--muted);font-size:13px}
-#finance-model summary{cursor:pointer;font-weight:650;color:var(--wine)}
+.model-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#finance-model{padding:clamp(14px,2.3vw,26px);margin-bottom:13px}
+#finance-model h2{margin:0;font-size:clamp(19px,2.4vw,25px);color:var(--wine)}
+.model-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);margin-top:16px}
+.model-inputs{display:grid;gap:9px;min-width:0}
+.model-input{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.model-input label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.model-input .icon{width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:var(--wine)}
+.model-input output{white-space:nowrap;background:var(--rose);color:var(--wine);border-radius:6px;padding:2px 7px;font-weight:700}
+.model-input p{font-size:13px;color:var(--muted);margin-top:4px}
+.model-input .range{display:block;min-height:26px;margin:4px 0 0;cursor:pointer}
+.model-results{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(16px,3vw,36px);background:linear-gradient(135deg,#fbefef,#fdf6e8);border:1px solid #ead9db;border-radius:15px}
+.model-results h3{margin:0;color:var(--wine);font-size:clamp(16px,2vw,21px)}
+.model-score{display:block;color:var(--wine);font-size:clamp(44px,8vw,76px);line-height:1.06;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:6px 0 12px}
+.model-meter{position:relative;height:12px;border-radius:99px;background:#e9d9df}
+.model-meter-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a2426d,var(--wine));transition:width .18s ease}
+.model-meter::after{content:"";position:absolute;left:60%;top:-3px;bottom:-3px;width:2px;background:#382034;box-shadow:0 0 0 1px #fff}
+.model-baseline{font-size:13px;color:var(--muted);margin-top:7px}
+.model-message{margin-top:10px;font-weight:650;color:var(--wine)}
+.model-note{font-size:12px;color:var(--muted);margin-top:10px}
+.model-try{margin-top:14px}
+.model-try p{font-weight:650;margin-bottom:6px}
+.model-try button{white-space:normal;text-align:left}
+.model-budget{margin:0}
+.model-budget>summary{padding:8px 0}
+@media(max-width:850px){.model-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.model-meter-fill{transition:none}}
 .fold{margin:12px 0;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 14px}
 .fold>summary{cursor:pointer;padding:11px 0;font-weight:650;color:var(--wine)}
 .fold>div{padding-bottom:12px}.fold .panel{background:#fff}
 .simple-list{list-style:none;margin:0;padding:0}.simple-list li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.simple-list li:last-child{border:0}
 .simple-list small{display:block;margin-top:3px;color:var(--muted)}
-.model-results{display:flex;flex-direction:column;justify-content:center;padding:20px}
-.model-results strong{font-size:clamp(34px,6vw,52px)}
-.model-input label{flex-wrap:wrap;row-gap:0}
-.model-example{margin-top:7px;font-size:13px;color:var(--wine)}
 .modules .module{min-height:84px}.module .arrow{display:none}
 .module small{font-size:12px;line-height:1.35}
 .next-step{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:13px 0}
 .next-step p,.scenario-topic{font-size:13px;color:var(--muted)}
 .scenario-topic{margin-top:8px}
 .program-link{color:var(--wine);text-underline-offset:3px}
-.prediction-caption{font-size:12px;color:var(--muted)}
-.prediction-values{display:flex;gap:14px;align-items:center;margin:7px 0}
-.prediction-values div{min-width:0}.prediction-values span{display:block;font-size:12px}
-.prediction-values b{font-size:22px;color:var(--muted)}
-.prediction-values strong{font-size:clamp(25px,4vw,40px);line-height:1.1}
-.prediction-arrow{color:var(--gold)}
-.model-results .prediction-bars .track{margin:5px 0}
-.model-results .prediction-bars .track::after{display:none}
-.prediction-bars .base-bar span{background:#99758d}
-.prediction-delta{margin-top:6px}
-@media(max-width:850px){.model-results{order:-1}}
 @media(min-width:851px){.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
-@media(max-width:850px){.model-grid{grid-template-columns:1fr}}
-@media(max-width:430px){.model-inputs{grid-template-columns:1fr}}
 .tabs a,.tabs a[aria-current]{display:block;border-radius:0;background:transparent}
 .tabs a:hover{background:var(--rose)}
 @media(max-width:1120px){.shell{grid-template-columns:170px minmax(0,1fr)}.workspace{padding-inline:17px}.stat{padding:9px}.title h1{font-size:clamp(24px,3vw,34px)}}
@@ -273,82 +268,72 @@ function analytics() {
 const budgetItems = [['Capacitación',94500,68700],['Producción artesanal',73500,51200],['Fortalecimiento organizacional',42000,31600]];
 const executed = budgetItems.reduce((sum,row)=>sum+row[2],0);
 const financeVariables = [
-  {label:'Presupuesto de capacitación',base:94500,min:74500,max:124500,step:1000,unit:5000,effect:.16,currency:true},
-  {label:'Presupuesto de producción',base:73500,min:53500,max:103500,step:1000,unit:5000,effect:.13,currency:true},
-  {label:'Participación en el programa',base:70,min:40,max:100,step:1,unit:10,effect:.28},
-  {label:'Sobrecosto de insumos',base:10,min:0,max:35,step:1,unit:5,effect:-.22}
+  {label:'Dinero para talleres',icon:'cap',help:'Más dinero para capacitar al equipo ayuda a cumplir el plan.',base:94500,min:74500,max:124500,step:1000,unit:5000,effect:.16,currency:true},
+  {label:'Dinero para producir',icon:'coins',help:'Más dinero para fabricar las artesanías ayuda a cumplir el plan.',base:73500,min:53500,max:103500,step:1000,unit:5000,effect:.13,currency:true},
+  {label:'Participación en el programa',icon:'people',help:'Si más personas participan, es más fácil cumplir el plan.',base:70,min:40,max:100,step:1,unit:10,effect:.28},
+  {label:'Aumento en el precio de los materiales',icon:'work',help:'Si los materiales cuestan más de lo previsto, es más difícil cumplir el plan.',base:10,min:0,max:35,step:1,unit:5,effect:-.22}
+];
+const financeExamples = [
+  {label:'Participa más gente',index:2,value:80},
+  {label:'Sube el precio de los materiales',index:3,value:15}
 ];
 const baseProbability = .60;
 const baseLogit = Math.log(baseProbability/(1-baseProbability));
-const decimal = new Intl.NumberFormat('es-BO',{minimumFractionDigits:1,maximumFractionDigits:1});
-const slopeFormat = new Intl.NumberFormat('es-BO',{signDisplay:'always',minimumFractionDigits:2,maximumFractionDigits:2});
+const chanceFormat = new Intl.NumberFormat('es-BO',{maximumFractionDigits:1});
 let financeValues = financeVariables.map(variable=>variable.base);
-let lastFinanceVariable = null;
 const modelValue = (variable,value) => variable.currency?num(value):value+'%';
 function probability(values) {
   const logit = financeVariables.reduce((sum,variable,i)=>
     sum+variable.effect*(values[i]-variable.base)/variable.unit,baseLogit);
   return 1/(1+Math.exp(-logit));
 }
-function probabilityChange(change) {
-  const rounded = Math.round(change*1000)/10;
-  if (rounded===0) return '0,0 p.p.';
-  return (rounded>0?'+':'−')+decimal.format(Math.abs(rounded))+' p.p.';
-}
 function modelResult() {
-  const current = probability(financeValues);
-  return '<div class="prediction-caption">Probabilidad de cumplir el plan de producción</div>'+
-    '<div class="prediction-values"><div><span>Base</span><b>60,0%</b></div><span class="prediction-arrow" aria-hidden="true">→</span>'+
-    '<div><span>Tu escenario</span><strong>'+decimal.format(current*100)+'%</strong></div></div>'+
-    '<div class="prediction-bars" aria-hidden="true"><div class="track base-bar"><span style="width:'+baseProbability*100+'%"></span></div>'+
-    '<div class="track"><span style="width:'+current*100+'%"></span></div></div>'+
-    '<p class="prediction-delta"><b>'+probabilityChange(current-baseProbability)+'</b> frente a la base.</p>';
+  const current = probability(financeValues)*100;
+  const rounded = Math.round(current*10)/10;
+  const start = baseProbability*100;
+  const message = rounded > start ? 'Con estos cambios, es más probable cumplir el plan.'
+    : rounded < start ? 'Con estos cambios, es menos probable cumplir el plan.'
+    : 'Mueve un control o elige un ejemplo para probar.';
+  const changed = financeVariables.some((variable,i)=>financeValues[i]!==variable.base);
+  const feedback = rounded===start && changed ? 'La estimación sigue igual que al inicio.' : message;
+  return '<strong class="model-score">'+chanceFormat.format(rounded)+'%</strong>'+
+    '<div class="model-meter" aria-hidden="true"><span class="model-meter-fill" style="width:'+current+'%"></span></div>'+
+    '<p class="model-baseline">Al inicio: '+chanceFormat.format(start)+'%</p>'+
+    '<p class="model-message">'+feedback+'</p>';
 }
-function modelExample() {
-  if (lastFinanceVariable===null) return '';
-  const variable = financeVariables[lastFinanceVariable];
-  const baseline = [...financeValues];
-  baseline[lastFinanceVariable] = variable.base;
-  return variable.label+': '+modelValue(variable,variable.base)+' → '+modelValue(variable,financeValues[lastFinanceVariable])+
-    ' · <b>'+probabilityChange(probability(financeValues)-probability(baseline))+'</b>';
-}
-function modelEffects() {
-  const current = probability(financeValues);
-  const rows = financeVariables.map((variable,i)=>{
-    const higher = Math.min(variable.max,financeValues[i]+variable.unit);
-    const lower = Math.max(variable.min,financeValues[i]-variable.unit);
-    const effectAt = value => {
-      if (value===financeValues[i]) return 'En el límite';
-      const scenario = [...financeValues];
-      scenario[i] = value;
-      const distance = Math.abs(value-financeValues[i]);
-      const amount = variable.currency?num(distance):distance+' p.p.';
-      return probabilityChange(probability(scenario)-current)+' <small>('+amount+')</small>';
-    };
-    return [variable.label,effectAt(lower),effectAt(higher),slopeFormat.format(variable.effect)];
-  });
-  return table(['Variable','Si baja','Si sube','Coeficiente β'],rows);
+function modelInput(i) {
+  const variable = financeVariables[i];
+  const value = modelValue(variable,financeValues[i]);
+  return '<div class="model-input"><label for="model-'+i+'"><span>'+icon(variable.icon)+variable.label+'</span>'+
+    '<output id="model-value-'+i+'" aria-hidden="true">'+value+'</output></label>'+
+    '<p id="model-help-'+i+'">'+variable.help+'</p>'+
+    '<input class="range" type="range" id="model-'+i+'" data-model="'+i+'" aria-describedby="model-help-'+i+
+    '" aria-valuetext="'+value+'" min="'+variable.min+'" max="'+variable.max+'" step="'+variable.step+
+    '" value="'+financeValues[i]+'"></div>';
 }
 function financeModel() {
-  const inputs = financeVariables.map((variable,i)=>
-    '<div class="model-input"><label for="model-'+i+'"><span>'+variable.label+'</span><output id="model-value-'+i+'">'+
-    modelValue(variable,financeValues[i])+'</output></label><input class="range" type="range" id="model-'+i+'" data-model="'+i+'" min="'+variable.min+
-    '" max="'+variable.max+'" step="'+variable.step+'" value="'+financeValues[i]+'"></div>').join('');
   const topic = scenarioTopic===null?'':'<p class="scenario-topic">Akola Voices · '+topics[scenarioTopic]+'</p>';
-  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>Predicción de producción</h2>'+
-    '<button class="secondary" type="button" id="reset-model">Restablecer</button></div>'+topic+
-    '<div class="model-grid"><div class="model-inputs">'+inputs+'</div><div class="model-results" aria-live="polite"><div id="model-result">'+modelResult()+
-    '</div><p class="model-example" id="model-example">'+modelExample()+'</p></div></div>'+
-    fold('Ver efecto por variable','<div id="model-effects">'+modelEffects()+'</div>')+'</section>';
+  const examples = financeExamples.map((example,i)=>
+    '<button class="secondary" type="button" data-finance-example="'+i+'">'+example.label+'</button>').join('');
+  return '<section class="panel" tabindex="-1" data-section id="finance-model"><div class="model-heading"><h2>¿Y si algo cambia?</h2>'+
+    '<button class="secondary" type="button" id="reset-model">Volver al inicio</button></div>'+topic+
+    '<div class="model-grid"><div class="model-results"><h3>Probabilidad de cumplir el plan</h3>'+
+    '<div id="model-result" aria-live="polite" aria-atomic="true">'+modelResult()+'</div>'+
+    '<p class="model-note">Esta estimación usa datos de ejemplo.</p></div>'+
+    '<div class="model-inputs">'+modelInput(2)+modelInput(3)+
+    '<details class="fold model-budget"><summary>Ajustar el dinero disponible</summary><div class="model-inputs">'+
+    modelInput(0)+modelInput(1)+'</div></details></div></div>'+
+    '<div class="model-try"><p>Prueba un ejemplo desde cero</p><div class="controls">'+examples+'</div></div></section>';
 }
 function refreshModel() {
   financeValues.forEach((value,i)=>{
-    document.getElementById('model-'+i).value = value;
-    document.getElementById('model-value-'+i).textContent = modelValue(financeVariables[i],value);
+    const input = document.getElementById('model-'+i);
+    const displayValue = modelValue(financeVariables[i],value);
+    input.value = value;
+    input.setAttribute('aria-valuetext',displayValue);
+    document.getElementById('model-value-'+i).textContent = displayValue;
   });
   document.getElementById('model-result').innerHTML = modelResult();
-  document.getElementById('model-example').innerHTML = modelExample();
-  document.getElementById('model-effects').innerHTML = modelEffects();
 }
 function refreshBudget() {
   document.getElementById('finance-totals').innerHTML = financeTotals();
@@ -364,18 +349,18 @@ function scenarioBudget() {
 }
 function financeTotals() {
   const total = scenarioBudget();
-  return stats([['coins',num(total),'Presupuesto del escenario'],['bars',pct(executed,total)+'%','Ejecutado'],['work',num(total-executed),'Saldo disponible']]);
+  return stats([['coins',num(total),'Presupuesto total'],['bars',pct(executed,total)+'%','Porcentaje gastado'],['work',num(total-executed),'Dinero que queda']]);
 }
 function financeTable() {
-  return table(['Programa','Presupuesto','Ejecutado','Ejecución'],budgetItems.map(([name,base,spent],i)=>{
+  return table(['Programa','Presupuesto','Dinero gastado','Porcentaje gastado'],budgetItems.map(([name,base,spent],i)=>{
     const budget = i<2?financeValues[i]:base;
     return [name,num(budget),num(spent),pct(spent,budget)+'%'];
   }));
 }
 function finance() {
-  return title('Planificación financiera','Mueve un control para ver cómo cambia la probabilidad estimada.','','coins','Planificación Financiera')+
-    financeModel()+fold('Ver presupuesto y ejecución','<div id="finance-totals">'+financeTotals()+'</div>'+
-    pair(panel('Presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>'),panel('Ejecución por programa','<div id="finance-table">'+financeTable()+'</div>')))+
+  return title('Planificación financiera','Explora qué ayuda o dificulta que el equipo cumpla su plan de producción.','','coins','Planificación Financiera')+
+    financeModel()+fold('Ver cuánto hay y cuánto se gastó','<div id="finance-totals">'+financeTotals()+'</div>'+
+    pair(panel('Presupuesto por programa','<div id="budget-share">'+budgetShare()+'</div>'),panel('Gasto por programa','<div id="finance-table">'+financeTable()+'</div>')))+
     nextStep('Puedes revisar las respuestas originales en Excel.','Ir a exportar','#integracion');
 }
 function integration() {
@@ -437,9 +422,10 @@ app.addEventListener('click',event=>{
     if (voiceFilter!=='todos') document.querySelector('#form-program').value = voiceFilter;
     dialog.showModal();
   }
-  if (event.target.id==='reset-model') {
+  const example = financeExamples[event.target.dataset.financeExample];
+  if (event.target.id==='reset-model' || example) {
     financeValues = financeVariables.map(variable=>variable.base);
-    lastFinanceVariable = null;
+    if (example) financeValues[example.index] = example.value;
     refreshBudget();
     refreshModel();
   }
@@ -461,7 +447,6 @@ app.addEventListener('input',event=>{
   if (input.dataset.model===undefined) return;
   const index = Number(input.dataset.model);
   financeValues[index] = Number(input.value);
-  lastFinanceVariable = index;
   if (financeVariables[index].currency) refreshBudget();
   refreshModel();
 });
